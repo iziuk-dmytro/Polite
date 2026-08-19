@@ -29,8 +29,8 @@ merge, so reviewers can inspect the implementation in Vercel before any `main` c
 Polite deploys Vercel previews from same-repository pull requests targeting `main`.
 
 - CI runs root Yarn verification on PRs and pushes.
-- Preview CD checks out the PR head SHA, runs Vercel CLI from `apps/web`, deploys a preview, and upserts a PR comment with
-  the preview URL.
+- Preview CD checks out the PR head SHA, runs Vercel CLI from the repository root so Vercel applies the configured
+  `apps/web` root exactly once, deploys a preview, smoke-checks its URL, and upserts a PR comment with the preview URL.
 - Merging to `main` does not run an automatic production deployment.
 - Production deployment remains a separate human-approved release action until a future ADR defines an automated
   production path.
@@ -91,9 +91,11 @@ PR preview deploys use:
 vercel pull --yes --environment=preview --scope="$VERCEL_SCOPE"
 vercel build --scope="$VERCEL_SCOPE"
 vercel deploy --prebuilt --scope="$VERCEL_SCOPE"
+curl --fail --location "$PREVIEW_URL"
 ```
 
-The workflow writes or updates one PR comment marked with `<!-- polite-vercel-preview -->`.
+The workflow runs these commands from the repository root and writes or updates one PR comment marked with
+`<!-- polite-vercel-preview -->` only after the HTTP smoke check succeeds.
 
 ## Rollback Or Reversal
 

@@ -80,6 +80,8 @@ Current Polite CI/CD is documented in `cicd-pipeline-github-actions-vercel.md` a
 - GitHub Actions runs root verification on PRs and pushes.
 - Vercel preview deploys run for same-repository pull requests targeting `main`; the workflow comments the preview URL on
   the PR for review before merge.
+- Preview Vercel CLI commands run from the repository root so the configured `apps/web` project root is applied once,
+  and the workflow requires an HTTP smoke check before publishing the URL.
 - Merging to `main` does not trigger a production deployment. Production remains a separate human-approved release action
   until an ADR defines a safe automated production path.
 - Vercel deployment secrets live only in GitHub Secrets.

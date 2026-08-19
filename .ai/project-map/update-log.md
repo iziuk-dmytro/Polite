@@ -671,3 +671,29 @@ Notes:
 - ADR-011 supersedes the ADR-010 production-on-main trigger while keeping release branch versioning unchanged.
 - Follow-up in the same branch added explicit Vercel scope handling for GitHub Actions preview deploys with the
   `iziuks-projects` account slug.
+
+## 2026-08-19
+
+Changed files:
+
+- .github/workflows/vercel-preview.yml
+- .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
+- .ai/ai-sdlc/devops-release.md
+- .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+- .ai/project-map/INDEX.md
+- .ai/project-map/modules.yaml
+- .ai/project-map/decisions.md
+- .ai/project-map/update-log.md
+
+Updated map files:
+
+- INDEX.md -> preview delivery now includes a required HTTP smoke check before the PR comment.
+- modules.yaml -> delivery-tooling now exposes the preview smoke check and is re-verified.
+- decisions.md -> the Vercel flow now records repository-root CLI execution and smoke verification.
+- update-log.md -> this entry
+
+Notes:
+
+- Vercel keeps `apps/web` as the project Root Directory, so Actions runs Vercel CLI from the repository root to avoid
+  resolving `apps/web/apps/web`.
+- Preview deployment evidence is published only after the deployed URL returns a successful HTTP response.

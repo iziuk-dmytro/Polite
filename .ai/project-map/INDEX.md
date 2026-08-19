@@ -100,8 +100,9 @@ import through slice/segment public APIs.
    through the RAG/source-priority policy, checks accepted ADRs, applies the relevant product, BA, architecture,
    engineering, PR lifecycle, QA, DevOps, security, governance, and template artifacts, then passes quality gates and
    human approval gates before implementation, pull request merge, or release.
-10. GitHub Actions runs root verification on PRs and pushes, deploys Vercel preview for same-repository PRs targeting
-    `main`, comments the preview URL on the PR, and keeps AI code review as a manual `.codex/skills/code-review` PR step.
+10. GitHub Actions runs root verification on PRs and pushes, deploys and smoke-checks Vercel previews for
+    same-repository PRs targeting `main`, comments the verified preview URL on the PR, and keeps AI code review as a
+    manual `.codex/skills/code-review` PR step.
 
 ## Known Decisions
 
@@ -125,9 +126,9 @@ import through slice/segment public APIs.
   filename, unused-import, and TypeScript-safety rules across web, mobile, and shared package code.
 - Vitest and Jest enforce 100% covered-source thresholds; Playwright covers the web journey, and Maestro covers native
   mobile journeys where simulator/emulator or EAS infrastructure is available.
-- GitHub Actions is the CI/CD orchestrator: CI verifies root Yarn checks, Vercel preview deploys run for same-repository
-  PRs targeting `main`, preview URLs are posted to PR comments, and Vercel Git auto-deploys are disabled for the web
-  project.
+- GitHub Actions is the CI/CD orchestrator: CI verifies root Yarn checks, Vercel preview deploys and HTTP smoke checks
+  run for same-repository PRs targeting `main`, verified preview URLs are posted to PR comments, and Vercel Git
+  auto-deploys are disabled for the web project.
 - Release automation uses `version.json` as the only release version source and creates `release/a.b.c.d` branches.
 - Manual AI code review uses the repo-tracked `.codex/skills/code-review` skill and PR checklist; CI intentionally does
   not call an AI API.

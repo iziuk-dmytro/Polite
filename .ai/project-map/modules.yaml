@@ -413,13 +413,13 @@ delivery-tooling:
     - version.json
   public_api:
     - GitHub Actions CI
-    - Vercel PR preview deploy with PR comment
+    - Vercel PR preview deploy with HTTP smoke check and PR comment
     - Manual code-review skill
     - yarn release <a.b.c.d>
     - yarn setup-merge-driver
   related_routes:
     - /
-  last_verified: 2026-06-08
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
