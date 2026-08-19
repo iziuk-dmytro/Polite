@@ -64,14 +64,10 @@ jobs:
           deployment_output="$(vercel deploy --prebuilt --scope="$VERCEL_SCOPE" --token="${{ secrets.VERCEL_TOKEN }}")"
           printf "%s\n" "$deployment_output"
 
-          deployment_url="$(printf "%s\n" "$deployment_output" | grep -Eo 'https://[^[:space:]]+\.vercel\.app[^[:space:]]*' | tail -n 1 || true)"
+          deployment_url="$(printf "%s\n" "$deployment_output" | grep -Eo 'https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.vercel\.app' | tail -n 1 || true)"
 
           if [ -z "$deployment_url" ]; then
-            deployment_url="$(printf "%s\n" "$deployment_output" | grep -Eo 'https://[^[:space:]]+' | tail -n 1 || true)"
-          fi
-
-          if [ -z "$deployment_url" ]; then
-            echo "Could not parse Vercel deployment URL."
+            echo "Could not parse a trusted Vercel deployment URL."
             exit 1
           fi
 
