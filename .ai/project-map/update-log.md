@@ -640,3 +640,48 @@ Notes:
 - Added Husky hooks, Yarn lockfile merge-driver setup, release automation backed by `version.json`, and a repo-tracked
   manual `code-review` skill.
 - CI intentionally does not call an AI API; review remains a free manual PR gate.
+
+## 2026-08-19
+
+Changed files:
+
+- AGENTS.md
+- `.ai/ai-sdlc/{README,ai-development-policy,cicd-pipeline-github-actions-vercel,completeness-audit,coverage-matrix,devops-release,discovery-validation,governance,product-business,quality-gates,rag-strategy,responsibility-matrix,roles,workflow}.md`
+- `.ai/ai-sdlc/{adr,ai-features,evaluations,security,templates}/` affected records and templates
+- `.ai/product-discovery/*.md`
+- `.ai/project-knowledge/{README.md,eval-cases.json}`
+- `.ai/tools/project-knowledge/{shared,search,evaluate}.mjs`
+- `apps/web/src/app/clear/*`
+- `apps/web/src/widgets/clear-demo/**/*`
+- `apps/web/src/shared/core/i18n/translations/{en,uk}.json`
+
+Updated map files:
+
+- INDEX.md -> Polite Clear route, applied discovery, evidence gates, delivery authority, retrieval v2, proposed Graphify
+  pilot, and observed production status
+- modules.yaml -> web-app/shared-i18n/AI SDLC/delivery/retrieval modules plus new clear-demo and product-discovery
+  modules
+- routes.md -> isolated `/clear` validation route
+- data-flow.md -> Polite Clear concept, evidence-gated delivery, retrieval freshness, and corrected shared/mobile facts
+- decisions.md -> validation status, operational-evidence verdict, external-action authority, ADR-011 proposal, retrieval
+  v2, and policy-blocked but technically unenforced production CD
+- update-log.md -> this entry
+
+Notes:
+
+- Partial incremental update based on the current branch diff and affected source only; no full-project rescan.
+- Polite Clear remains E1 and `/clear` is a fictional learning prototype, not product, payment, safety, or retention
+  validation.
+- ADR-004 remains active. ADR-011 is Proposed and only defines a bounded Graphify A/B pilot.
+- On 2026-08-19, `main` and the GitHub Production environment were observed without protection; the latest observed
+  production workflow run failed during Vercel project-settings retrieval, so production CD is policy-blocked and
+  unverified but not technically prevented.
+- Corrected prior drift: web/mobile filtering uses `packages/shared/src/lib/filter-phrases.ts`, and mobile UI copy has
+  both `en.json` and `uk.json`.
+- Refreshed shared web UI route usage because `/clear` consumes the shared `Select` component.
+- Aligned the active ADR-004 navigation flow, centralized `MOCK_CLEAR_NOTICE`, discovery decision vocabulary, and
+  evidence-maturity summaries with the verified implementation and governance rules.
+- Added persisted-index shape validation regression coverage to the retrieval module map.
+- Added `/clear` to delivery-tooling route coverage because the root CI/build and Vercel workflow include that route.
+- Updated lint-staged to skip warning noise for intentionally ESLint-ignored JavaScript files, allowing retrieval-tool
+  changes to pass the commit hook without bypassing verification.

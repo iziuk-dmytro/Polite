@@ -42,6 +42,10 @@ Local retrieval:
 - Stores source path, source type, authority level, owner role, module, line range, and risk metadata.
 - Uses local TF-IDF vectors and cosine similarity.
 - Runs a conservative secret-signal scan before indexing each file.
+- Validates index version, exact allowlisted file set, and source modification times before reuse.
+- Rebuilds stale or missing indexes in memory for an individual search and emits a warning.
+- Requires the persisted index to be present and fresh before retrieval evaluation can pass.
+- Reads each ADR's recorded status so proposed and historical ADRs are not ranked as accepted decisions.
 - Evaluates seed retrieval cases from `.ai/project-knowledge/eval-cases.json`.
 
 Relevant artifacts:
@@ -120,13 +124,13 @@ Rules:
 For every implementation task:
 
 1. Read `AGENTS.md`.
-2. Read `.ai/project-map/INDEX.md`.
-3. Read `.ai/project-map/modules.yaml`.
-4. Identify the affected module from the map.
+2. Invoke the global Project Cartographer workflow required by accepted ADR-004.
+3. Read `.ai/project-map/INDEX.md` and `.ai/project-map/modules.yaml`, then use their relevant entries for navigation.
+4. Use local project-knowledge search when the task spans policies, decisions, or documentation.
 5. Read relevant `.ai/ai-sdlc` documents based on work type and risk.
-6. Read relevant ADRs from `.ai/ai-sdlc/adr/`.
+6. Read the ADR index and relevant accepted ADRs.
 7. Read only the relevant source files, tests, config, templates, or docs needed for the task.
-8. Search with `rg` only when the map does not point to the right place or when confirming no hidden references exist.
+8. Search with `rg` when confirming references, drift, or absence; verify important retrieval results in source.
 
 For non-trivial work, also read:
 
@@ -205,6 +209,9 @@ Stale or lower-confidence sources:
 - Proposed ADRs not accepted.
 - Generated summaries not checked against files.
 - External blog posts or unofficial docs.
+
+The local search command validates its persisted index before use. A stale index warning means its generated results are
+temporary; run `yarn knowledge:index` before evaluation or before treating the generated index as a reusable artifact.
 
 If a source is stale but relevant, AI should say so and verify against current files before implementing.
 

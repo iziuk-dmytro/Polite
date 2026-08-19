@@ -7,6 +7,20 @@
 - Provider: GitHub Actions, Vercel CLI
 - Trigger: PRs to `main`, pushes to `main`, pushes to `polite/**`, pushes to `release/**`, and manual deploy dispatches
 
+## Observed Operational Status
+
+Last checked through read-only GitHub inspection on 2026-08-19:
+
+- `main` was not protected.
+- The GitHub Production environment had no protection rules or required reviewer.
+- The production workflow still triggered automatically on every push to `main`.
+- The latest observed `Vercel Production` run (`27108973173`) failed during `vercel pull` because project settings could
+  not be retrieved.
+
+Therefore the table below describes the intended pipeline, not evidence of a safe working production release. Production
+release is policy-blocked until a human-approved infrastructure change enforces review/checks and a deployment is
+verified; the current GitHub settings do not technically prevent an unsafe push-triggered attempt.
+
 ## Stages
 
 | Stage             | Command/action                                                          | Required            | Notes                                                          |
@@ -37,7 +51,7 @@
 
 ## Failure Handling
 
-- CI failures block merge until investigated.
+- CI failures must block merge by policy, but this is not technically enforced until `main` has required checks.
 - Preview deployment failures block release branch validation.
 - Production deployment failures require rollback to the previous `main` commit or a forward-fix PR.
 - Automated AI review is intentionally not part of CI; use `.codex/skills/code-review` manually during PR review.

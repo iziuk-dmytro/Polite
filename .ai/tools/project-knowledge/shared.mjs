@@ -2,12 +2,12 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
-export const INDEX_VERSION = 1;
+export const INDEX_VERSION = 2;
 export const DEFAULT_INDEX_PATH = ".ai/project-knowledge/index.json";
 export const DEFAULT_EVAL_CASES_PATH = ".ai/project-knowledge/eval-cases.json";
 
 const MARKDOWN_EXTENSIONS = new Set([".md", ".mdx"]);
-const SOURCE_EXTENSIONS = new Set([".css", ".json", ".mjs", ".ts", ".tsx", ".yaml", ".yml"]);
+const SOURCE_EXTENSIONS = new Set([".css", ".js", ".json", ".mjs", ".ts", ".tsx", ".yaml", ".yml"]);
 const INDEXABLE_EXTENSIONS = new Set([...MARKDOWN_EXTENSIONS, ...SOURCE_EXTENSIONS]);
 const STOP_WORDS = new Set([
   "a",
@@ -60,8 +60,16 @@ const ALLOWLIST = [
   ".ai/project-map",
   ".ai/project-knowledge/README.md",
   ".ai/project-knowledge/eval-cases.json",
+  ".ai/product-discovery",
+  ".github",
+  ".yarnrc.yml",
   "package.json",
   "turbo.json",
+  "eslint.config.mjs",
+  "playwright.config.ts",
+  "vitest.config.ts",
+  "vitest.setup.ts",
+  "apps/mobile",
   "apps/web/package.json",
   "apps/web/tsconfig.json",
   "apps/web/next.config.mjs",
@@ -195,7 +203,7 @@ export async function readSafeTextFile(filePath) {
 
 export function buildChunks(filePath, text) {
   const extension = path.extname(filePath);
-  const sourceMetadata = classifySource(filePath);
+  const sourceMetadata = classifySource(filePath, text);
 
   if (MARKDOWN_EXTENSIONS.has(extension)) {
     return chunkMarkdown(filePath, text, sourceMetadata);
@@ -334,7 +342,7 @@ function stableChunkId(filePath, heading, startLine) {
   return slug || `chunk-${String(startLine)}`;
 }
 
-function classifySource(filePath) {
+export function classifySource(filePath, text = "") {
   if (filePath === "AGENTS.md") {
     return {
       sourceType: "project-instruction",
@@ -349,11 +357,13 @@ function classifySource(filePath) {
   }
 
   if (/^\.ai\/ai-sdlc\/adr\/adr-\d+-.+\.md$/.test(filePath)) {
+    const adrStatus = extractAdrStatus(text);
+
     return {
       sourceType: "adr",
       ownerRole: "AI Architect",
-      authorityLevel: "accepted-adr",
-      adrStatus: "Accepted",
+      authorityLevel: authorityLevelForAdrStatus(adrStatus),
+      adrStatus,
       projectArea: "architecture-decisions",
       moduleName: "ai-sdlc-operating-model",
       riskLevel: "medium",
@@ -414,6 +424,19 @@ function classifySource(filePath) {
     };
   }
 
+  if (filePath.startsWith(".ai/product-discovery/")) {
+    return {
+      sourceType: "discovery-evidence",
+      ownerRole: "AI Product Owner",
+      authorityLevel: "discovery-evidence",
+      projectArea: "product-discovery",
+      moduleName: "product-discovery",
+      riskLevel: "medium",
+      containsSensitiveData: false,
+      allowedAudiences: ["ai-agents", "maintainers"],
+    };
+  }
+
   if (filePath.startsWith("apps/web/src/")) {
     return {
       sourceType: "source-code",
@@ -422,6 +445,45 @@ function classifySource(filePath) {
       projectArea: "web-app",
       moduleName: "web-app",
       riskLevel: "low",
+      containsSensitiveData: false,
+      allowedAudiences: ["ai-agents", "maintainers"],
+    };
+  }
+
+  if (filePath.startsWith("apps/mobile/src/")) {
+    return {
+      sourceType: "source-code",
+      ownerRole: "AI Developer",
+      authorityLevel: "source-code",
+      projectArea: "mobile-app",
+      moduleName: "mobile-app",
+      riskLevel: "low",
+      containsSensitiveData: false,
+      allowedAudiences: ["ai-agents", "maintainers"],
+    };
+  }
+
+  if (filePath.startsWith("apps/mobile/")) {
+    return {
+      sourceType: "config",
+      ownerRole: "AI Developer",
+      authorityLevel: "source-code",
+      projectArea: "mobile-app",
+      moduleName: "mobile-config",
+      riskLevel: "low",
+      containsSensitiveData: false,
+      allowedAudiences: ["ai-agents", "maintainers"],
+    };
+  }
+
+  if (filePath.startsWith(".github/")) {
+    return {
+      sourceType: "automation-config",
+      ownerRole: "AI DevOps",
+      authorityLevel: "source-code",
+      projectArea: "delivery-automation",
+      moduleName: "ci-cd",
+      riskLevel: "medium",
       containsSensitiveData: false,
       allowedAudiences: ["ai-agents", "maintainers"],
     };
@@ -445,11 +507,46 @@ function classifySource(filePath) {
     ownerRole: "AI Developer",
     authorityLevel: "source-code",
     projectArea: "configuration",
-    moduleName: "web-config",
+    moduleName: "repository-config",
     riskLevel: "low",
     containsSensitiveData: false,
     allowedAudiences: ["ai-agents", "maintainers"],
   };
+}
+
+function extractAdrStatus(text) {
+  const statusMatch = /^Status:\s*(Accepted|Proposed|Rejected|Superseded|Deprecated)(?:\s+.*)?$/im.exec(text);
+
+  if (!statusMatch) {
+    return "Unknown";
+  }
+
+  const normalizedStatus = statusMatch[1].toLowerCase();
+  const canonicalStatuses = {
+    accepted: "Accepted",
+    proposed: "Proposed",
+    rejected: "Rejected",
+    superseded: "Superseded",
+    deprecated: "Deprecated",
+  };
+
+  return canonicalStatuses[normalizedStatus];
+}
+
+function authorityLevelForAdrStatus(adrStatus) {
+  if (adrStatus === "Accepted") {
+    return "accepted-adr";
+  }
+
+  if (adrStatus === "Proposed") {
+    return "proposed-adr";
+  }
+
+  if (["Rejected", "Superseded", "Deprecated"].includes(adrStatus)) {
+    return "historical-adr";
+  }
+
+  return "unclassified-adr";
 }
 
 export function tokenize(text) {
@@ -472,11 +569,11 @@ export function buildVector(tokens, idf) {
   const vector = {};
 
   for (const [token, count] of termFrequency.entries()) {
-    const tokenIdf = idf[token];
-
-    if (tokenIdf == null) {
+    if (!Object.hasOwn(idf, token)) {
       continue;
     }
+
+    const tokenIdf = idf[token];
 
     vector[token] = Number((count * tokenIdf).toFixed(6));
   }

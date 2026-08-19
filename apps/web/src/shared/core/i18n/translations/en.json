@@ -14,6 +14,58 @@
     }
   },
   "widgets": {
+    "clear-demo": {
+      "actions": {
+        "eyebrow": "What you can do",
+        "title": "Verify and choose the next step"
+      },
+      "checklist": {
+        "choose-action": "By the stated date, decide whether to pay after checking or ask for clarification",
+        "confirm-details": "Match the sender and service description against the original",
+        "legend": "Demo verification checklist",
+        "progress-label": "complete",
+        "review-payment": "Check the amount and variable symbol before making any payment"
+      },
+      "concept-badge": "Interactive concept · E1",
+      "disclaimer": "This is a fictional product demo, not a translation or analysis of a real document. Always verify the amount, date, recipient, and instructions against the original. Polite Clear does not provide legal, medical, or financial advice.",
+      "fictional-badge": "Fictional example",
+      "fields": {
+        "action-label": "Action",
+        "action-value": "Verify the notice and decide whether to pay",
+        "amount-label": "Amount",
+        "amount-value": "€24.60",
+        "deadline-label": "Deadline",
+        "deadline-value": "30 September 2026",
+        "reference-label": "Variable symbol",
+        "reference-value": "20260819",
+        "source-label": "Source"
+      },
+      "page-description": "A mobile assistant shows a plain-language explanation, important details, and their exact place in the original — without hiding how it reached them.",
+      "page-title": "Understand a Slovak notice without the panic",
+      "privacy-note": "This prototype does not accept or collect user documents and sends none to OCR, AI, or document-processing APIs. Like a normal website, the page makes standard requests to its host; switching language stores a locale-preference cookie. The scenario below is entirely static and fictional.",
+      "product-name": "Polite Clear · Understand the notice",
+      "reminder": {
+        "description": "Open the original again and verify the details before the deadline.",
+        "label": "Reminder",
+        "preview-note": "Preview only — no reminder was created",
+        "time": "29 September 2026 · 09:00"
+      },
+      "reply": {
+        "label": "Neutral reply in Slovak",
+        "preview-note": "Draft — check it before sending"
+      },
+      "source": {
+        "eyebrow": "Original alongside",
+        "title": "Fictional notice in Slovak",
+        "trace-description": "Every extracted field below includes a short, exact quote from this example. In a real product, the user should be able to return to the matching part of the original.",
+        "trace-title": "How the source is checked"
+      },
+      "summary": {
+        "explanation": "This training notice concerns a shared-area maintenance fee. It asks the reader to verify the details and pay €24.60 by 30 September 2026 using variable symbol 20260819.",
+        "eyebrow": "In plain language",
+        "title": "What the notice means"
+      }
+    },
     "phrase-browser": {
       "anti-stupor-action": "Didn't understand",
       "copy-action": "Copy",

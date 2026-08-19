@@ -63,13 +63,16 @@ Required behavior:
 
 ## Pull Request Governance
 
-Every completed pushed task must move through the full pull request lifecycle.
+External repository actions require explicit authority in the current task. A local-ready change is a valid handoff; it
+must not be pushed merely because the process describes a later PR stage.
 
 Required behavior:
 
-- Create or update a PR for every completed task branch that is intended to land on `main`.
+- Create or update a PR for a completed pushed task branch that is intended to land on `main` only when commit, push, and
+  PR creation were authorized.
 - Submit an AI PR Reviewer review before merge.
-- Merge the PR after required checks, reviewer findings, manual QA, release readiness, and approvals are complete.
+- Merge only when the user has explicitly authorized merge for the current task and required checks, reviewer findings,
+  manual QA, release readiness, and approvals are complete.
 - If merge is blocked, record the blocker, owner, and next action instead of leaving the lifecycle implicit.
 - Do not merge when branch protection, failed checks, unresolved blocker findings, missing approvals, or merge conflicts
   are present.

@@ -11,7 +11,7 @@ fullstack team would use:
 
 ```text
 understand requirement
--> validate product value
+-> discover and validate the opportunity
 -> analyze business rules
 -> design architecture
 -> review risk and security
@@ -19,11 +19,12 @@ understand requirement
 -> implement
 -> verify automatically
 -> update docs
--> create or update pull request
--> review pull request diff
+-> prepare a local-ready handoff
+-> create or update a pull request when authorized
+-> review the implementation diff or pull request
 -> verify manually
 -> prepare release or rollback
--> merge pull request when gates pass
+-> merge only when explicitly authorized and gates pass
 ```
 
 Small low-risk work can collapse these steps into a short checklist. High-risk work must keep the relevant stages
@@ -36,6 +37,7 @@ explicit.
 | Coverage map                       | `coverage-matrix.md`       |
 | Team completeness audit            | `completeness-audit.md`    |
 | End-to-end workflow                | `workflow.md`              |
+| Product discovery and validation   | `discovery-validation.md`  |
 | Product and business               | `product-business.md`      |
 | Business analysis                  | `business-analysis.md`     |
 | Architecture                       | `architecture.md`          |
@@ -73,7 +75,7 @@ Use the full process for:
 For small low-risk work:
 
 1. Read `AGENTS.md`.
-2. Read `.ai/project-map/INDEX.md` and `.ai/project-map/modules.yaml`.
+2. Invoke Project Cartographer and read `.ai/project-map/INDEX.md` plus `.ai/project-map/modules.yaml` as ADR-004 requires.
 3. Identify the affected module.
 4. State the intended behavior.
 5. Implement the smallest cohesive change.
@@ -93,7 +95,7 @@ Examples:
 For non-trivial work:
 
 1. Intake and classify work.
-2. Product validation.
+2. Opportunity discovery and product validation.
 3. Business analysis.
 4. Architecture review.
 5. Security, privacy, and AI risk review.
@@ -101,11 +103,12 @@ For non-trivial work:
 7. Development.
 8. Automated verification.
 9. Documentation and project-map update.
-10. Pull request creation or update.
-11. Pull request and code review.
-12. Manual QA.
-13. Release readiness and rollback planning.
-14. Pull request merge when gates pass.
+10. Local diff review and local-ready handoff.
+11. Pull request creation or update when explicitly authorized.
+12. Pull request and code review when applicable.
+13. Manual QA.
+14. Release readiness and rollback planning.
+15. Pull request merge only when explicitly authorized and gates pass.
 
 Use `workflow.md` for stage details.
 
@@ -123,6 +126,9 @@ A human must approve before:
 - Deploying to production.
 - Bypassing checks.
 - Accepting a high security, privacy, compliance, or operational risk.
+
+Research approval is not production approval. Approval to edit files is not permission to commit, push, open or update
+a pull request, merge, publish, or deploy. Those external actions require explicit authority for the current task.
 
 ## AI Autonomy Rule
 
@@ -142,14 +148,17 @@ For meaningful work, final handoff should include:
 - Branch.
 - Scope completed.
 - Changed files.
-- Pull request URL and merge status.
-- Pull request review summary and unresolved findings.
+- Pull request URL and merge status when those external actions were authorized; otherwise the local delivery state.
+- Local diff or pull request review summary and unresolved findings.
 - Verification commands and results.
 - Manual QA performed or skipped.
 - Human approvals required or received.
 - ADR/RAG strategy impact when relevant.
 - Project-map updates.
 - Residual risks and follow-ups.
+
+Use explicit delivery states: local-ready, PR-ready, merge-ready, and released. Never report a later state when only an
+earlier one has evidence.
 
 ## Project-Specific Baseline
 
@@ -171,9 +180,8 @@ Current branch convention:
 - Reuse the current branch only when the request is clearly a continuation of the same task or PR.
 - If it is unclear whether the request is a new task or a continuation, ask before branching, committing, or pushing.
 - Do not create git worktrees unless explicitly requested.
-- After a completed and verified task, commit and push the finished changes without waiting for an extra instruction.
-- If readiness, scope, verification, safety, approval, or repository state is uncertain, do not push silently; ask the
-  user before pushing.
+- Local completion does not authorize commit, push, PR creation/update, merge, publish, or deploy. Perform each external
+  action only when the user explicitly authorizes it for the current task.
 
 Current product baseline:
 
@@ -190,14 +198,21 @@ Current knowledge baseline:
 - AI context retrieval and future RAG rules live in `.ai/ai-sdlc/rag-strategy.md`.
 - Local project-knowledge retrieval tooling lives in `.ai/tools/project-knowledge`.
 - Local retrieval docs and eval cases live in `.ai/project-knowledge`.
-- The project map remains the required first navigation source before implementation.
+- The ADR-004-required project-map files remain the first navigation sources; use their relevant entries to navigate,
+  then verify important claims in current source and configuration.
 
 Current completeness baseline:
 
 - Team completeness is audited in `.ai/ai-sdlc/completeness-audit.md`.
 - Reusable completeness-audit template lives in `.ai/ai-sdlc/templates/team-completeness-audit.md`.
 - A team is complete only when every important lifecycle responsibility has an owner, input, output, quality gate, and
-  evidence.
+  operational evidence. A template is coverage scaffolding, not evidence that a gate is enforced.
+
+Current discovery baseline:
+
+- Polite has an engineering MVP but no recorded E2-E4 evidence for a paid product.
+- New product, segment, pricing, or monetization work uses `discovery-validation.md`, an opportunity brief, and
+  predeclared experiments before substantial implementation.
 
 ## Operating Principle
 

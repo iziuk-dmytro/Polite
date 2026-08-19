@@ -36,22 +36,29 @@ Blocking failures:
 - Product direction changes without human approval.
 - AI would need to invent core requirements.
 
-## Gate 2: Product Value Gate
+## Gate 2: Product Evidence Gate
 
 Purpose:
 
-- Confirm the task is worth doing now.
+- Confirm that evidence supports the next level of investment.
 
 Pass when:
 
 - Work maps to MVP, beta, production, or scale strategy.
 - Success metric or learning goal is known.
+- Important claims have an E0-E4 evidence level, source/date, and limitations.
+- Current workaround and relevant competitors or substitutes are known.
+- Commercial work states a distribution and willingness-to-pay hypothesis.
+- The next experiment has pass, ambiguous, and fail thresholds.
 - Out-of-scope items are stated.
 - Priority is reasonable for effort and risk.
 
 Blocking failures:
 
 - Work conflicts with product strategy.
+- A substantial new-product build lacks completed E2 behavior evidence or completed E3 commitment evidence.
+- Claimed willingness to pay is not backed by a real commitment or payment test.
+- The experiment has no decision threshold or stop condition.
 - Business-critical change lacks human approval.
 - Pricing, legal, or monetization change lacks human approval.
 
@@ -276,6 +283,7 @@ Purpose:
 Pass when:
 
 - AI PR Owner has merged the PR or documented why merge is blocked.
+- The current task explicitly authorizes merge.
 - PR review is merge-ready and blocker findings are resolved.
 - Automated checks passed or approved gaps are documented.
 - Manual QA and release readiness are complete when applicable.
@@ -284,6 +292,7 @@ Pass when:
 
 Blocking failures:
 
+- Merge is not explicitly authorized for the current task.
 - PR is unreviewed or has unresolved blockers.
 - Required checks, QA, release readiness, or approvals are missing.
 - Merge conflicts or branch protection prevent merge.
@@ -296,6 +305,7 @@ Blocking failures:
 - Required roles identified.
 - Acceptance criteria present.
 - Affected modules identified.
+- Product-discovery evidence level and experiment decision recorded when the task changes product direction.
 - Human approvals identified.
 - Verification plan known.
 - Required artifacts ready or intentionally scoped out.
@@ -304,14 +314,17 @@ Blocking failures:
 
 - Acceptance criteria satisfied.
 - Code or docs changed only within scope.
-- Pull request created or updated.
-- Pull request review completed and blocker findings resolved or explicitly accepted.
+- Pull request created or updated only when that external action is authorized; otherwise the work is handed off as
+  local-ready.
+- Pull request review completed when a PR exists; otherwise the local implementation diff is reviewed and blocker
+  findings are resolved or explicitly accepted.
 - Automated checks run or gaps documented.
 - Manual QA run or explicitly scoped out.
 - Security/privacy/AI risk reviewed.
 - Release readiness complete when applicable.
 - Project map and docs updated.
-- Pull request merged or blocker documented.
+- Pull request merged only when separately authorized and all gates pass; otherwise the delivery state and any blocker
+  are documented.
 - Final handoff includes residual risks.
 
 ## PR Checklist

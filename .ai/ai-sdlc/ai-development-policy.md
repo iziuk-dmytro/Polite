@@ -27,6 +27,9 @@ Level 3 - Routine autonomy:
 
 AI must identify the autonomy level before non-trivial implementation.
 
+Autonomy levels authorize local work only. They never imply permission to commit, push, create or update a pull
+request, merge, publish, or deploy. Those external actions require explicit authority in the current task.
+
 ## What AI Can Do Without Human Approval
 
 AI may usually:
@@ -67,10 +70,11 @@ For non-trivial work, AI must:
 9. Implement only after scope and risk are clear.
 10. Verify according to risk.
 11. Update project map and docs.
-12. Create or update the pull request.
-13. Review the implementation diff or pull request.
-14. Merge the pull request when gates pass.
-15. Report PR URL, reviewer verdict, merge status, verification, and residual risk.
+12. Review the local implementation diff.
+13. Stop at local-ready unless the current task explicitly authorizes commit, push, and pull-request actions.
+14. If authorized, create or update the pull request and coordinate review.
+15. Merge or deploy only when separately authorized for the current task and all applicable gates pass.
+16. Report delivery state, reviewer verdict, verification, approvals, and residual risk.
 
 ## Prompt Discipline
 
@@ -160,9 +164,10 @@ AI-assisted work is done when:
 - The autonomy level was appropriate.
 - Human approval gates were respected.
 - Required artifacts were created or updated.
-- Pull request was created or updated.
-- Pull request or implementation diff review was completed.
-- Pull request was merged or a merge blocker was documented.
+- Pull request was created or updated only when the current task authorized that external action.
+- Pull request review, when a PR exists, or local implementation diff review was completed.
+- Merge occurred only when separately authorized and all gates passed; otherwise the delivery state and any blocker were
+  documented.
 - Implementation is verified.
 - Residual risks are stated.
 - The final response is traceable to files and checks.

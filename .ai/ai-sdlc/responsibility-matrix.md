@@ -35,13 +35,20 @@ Legend:
 | Incident response       | I             | I                | C         | C      | C      | C        | C           | C         | C             | A/R        | C        | A for major              |
 | Postmortem              | C             | C                | C         | C      | C      | C        | C           | C         | C             | A/R        | C        | I                        |
 
+The Product Owner column includes the Discovery Lead responsibilities in `roles.md`. For discovery, the Product Owner
+is R for research and experiments, while the Human is A for product direction, pricing, and monetization.
+
+The AI Content And Linguistic Reviewer is an accountable overlay for any user-facing multilingual content change. That
+role is A/R for linguistic accuracy and provenance, C for ordinary UX copy, and R with a qualified human domain reviewer
+as A for legal, medical, financial, immigration, or other safety-sensitive content.
+
 ## Role Escalation Rules
 
 Escalate to Human Approver when:
 
 - Accountable role finds unresolved business ambiguity.
 - Architecture decision is expensive to reverse.
-- PR owner cannot create or merge the pull request.
+- A commit, push, PR, merge, or deploy is needed but the current task does not explicitly authorize that external action.
 - PR reviewer finds an unresolved blocker or high-risk merge concern.
 - Security reviewer rates risk high.
 - DevOps/SRE needs production deploy or rollback approval.
@@ -52,7 +59,7 @@ Escalate to Human Approver when:
 
 Product Owner to BA:
 
-- Problem, target user, value, scope, success metric.
+- Problem, target user, evidence level, current workaround, value, scope, success metric, and experiment decision.
 
 BA to Architect:
 

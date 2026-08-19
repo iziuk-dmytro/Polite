@@ -4,11 +4,21 @@ This document is the operating guide for the AI Product Owner and the human foun
 Polite is building, for whom, why it matters, how work is prioritized, and how AI should judge whether a task is worth
 doing.
 
+## Evidence Status
+
+The product vision, ICPs, personas, business goals, North Star Metric, and roadmap below are planning hypotheses, not
+proof of product-market fit. Unless an instantiated opportunity brief records stronger evidence, treat them as E0
+(assumption) or E1 (secondary evidence) under `discovery-validation.md`.
+
+The current phrase browser demonstrates a working web/mobile engineering baseline. It does not prove a
+recurring pain, an acquisition channel, willingness to pay, retention, or a viable business model. Do not call the
+product "validated" until direct user behavior, commitment, and retention evidence are recorded.
+
 ## Product Vision
 
 Polite helps people communicate in practical real-life situations when they do not fully control the local language. The
-current MVP is a web/PWA phrase browser with ready-made phrases, phonetic hints, translations, copy actions, and text to
-speech.
+current engineering MVP is a web/PWA and Expo/React Native phrase browser with ready-made phrases, phonetic hints,
+translations, copy actions, and text to speech.
 
 The long-term product direction can grow into:
 
@@ -21,7 +31,7 @@ Use `templates/product-vision.md` whenever the product direction changes or a ne
 
 ## Target Users And ICP
 
-Primary ICP for the MVP:
+Hypothesized primary ICP for the current MVP:
 
 - People in a foreign country who need quick practical phrases.
 - Users who need confidence in markets, pharmacies, transport, auto service, public services, or similar scenarios.
@@ -34,7 +44,8 @@ Secondary users:
 - Caregivers or family members helping someone communicate.
 - Language learners who want situation-based practice.
 
-AI must check that new product work serves at least one ICP segment unless the user explicitly asks for exploratory work.
+AI must check that new product work serves at least one ICP hypothesis unless the user explicitly asks for exploratory
+work. Serving a listed ICP is not evidence that the segment has the problem or will pay.
 
 ## Personas
 
@@ -83,7 +94,7 @@ Potential future business metrics:
 
 ## North Star Metric
 
-Default North Star Metric:
+Candidate North Star Metric, pending instrumentation and validation:
 
 - Successful phrase use per active user.
 
@@ -99,6 +110,9 @@ separate product/engineering task.
 
 ## Product Strategy
 
+The stages below describe a possible delivery path. Advancement is controlled by evidence and safety gates, not by the
+existence of roadmap text.
+
 MVP strategy:
 
 - Keep the product simple and practical.
@@ -112,7 +126,7 @@ Beta strategy:
 - Add structured feedback loops.
 - Improve content coverage and quality.
 - Add analytics for activation and retention.
-- Introduce test automation for critical flows.
+- Expand existing automated coverage for critical flows and make required checks enforceable.
 - Consider offline behavior and mobile polish.
 
 Production strategy:
@@ -141,8 +155,8 @@ Beta:
 - Favorites or recently used phrases.
 - More phrase packs and content validation.
 - Basic analytics.
-- Manual QA regression baseline.
-- Test runner and critical automated tests.
+- Recorded manual QA regression evidence.
+- Expanded critical-flow automated tests and enforced required checks.
 
 Production:
 
@@ -160,6 +174,25 @@ Scale:
 - Multi-platform support.
 
 Use `templates/roadmap.md` for roadmap updates.
+
+## Commercial Validation
+
+For a new product, segment, or monetization model, follow `discovery-validation.md` before committing to a substantial
+build. The opportunity brief must state:
+
+- The painful job, trigger, frequency, and current workaround.
+- Evidence level for each important claim, with dated sources and limitations.
+- Direct and substitute competitors, including "do nothing" or manual work.
+- Reachable distribution channels and the first ten-customer path.
+- Pricing and willingness-to-pay hypothesis.
+- Basic unit-economics assumptions: price, variable cost, gross margin, support burden, and refund risk.
+- Pass/ambiguous/fail experiment thresholds and the resulting `Continue`/`Revise`/`Pause`/`Stop` decision.
+
+Market size is context, not validation. TAM or a growing category cannot replace direct behavior evidence. Likewise,
+competitor pricing is evidence that somebody charges, not that Polite's target user will pay Polite.
+
+The current business model is unvalidated. Prices, revenue scenarios, or roadmap dates in discovery artifacts are
+hypotheses until a human approves a test and users make a real commitment.
 
 ## Prioritization Framework
 
@@ -194,11 +227,16 @@ Use `templates/prioritization-score.md`.
 Before implementation, AI Product Owner asks:
 
 - Who benefits from this work?
+- What did that person do the last time the problem occurred?
+- Which claim is fact, which is inference, and what is its E0-E4 evidence level?
+- What workaround or competitor do they use now?
+- How can the first ten qualified users be reached without assuming viral distribution?
+- What real commitment would demonstrate willingness to pay?
 - Which current product stage does it serve?
 - What user behavior or business metric should improve?
 - What is the smallest useful version?
 - What is out of scope?
-- What would make this task not worth doing now?
+- What pass, ambiguous, and fail thresholds inform the `Continue`, `Revise`, `Pause`, or `Stop` decision?
 - Does this require human product approval?
 
 ## Product Artifacts
@@ -213,6 +251,8 @@ Required for new features:
 
 Required for roadmap or strategy changes:
 
+- Opportunity brief and evidence ledger.
+- Experiment card for the next commitment test.
 - Product vision update.
 - Roadmap update.
 - Decision log or ADR when technical direction changes.

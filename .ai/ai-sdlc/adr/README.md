@@ -17,6 +17,12 @@ This folder stores Polite Architecture Decision Records. Use `.ai/ai-sdlc/adr.md
 | [ADR-009](adr-009-yarn-4-test-automation-stack.md)           | Accepted | Use Yarn 4 and the web/RN test automation stack.        |
 | [ADR-010](adr-010-github-actions-vercel-release-review.md)   | Accepted | Use GitHub Actions for Vercel deploys and review gates. |
 
+## Proposed Decisions
+
+| ADR                                                  | Status   | Proposal                                                   |
+| ---------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| [ADR-011](adr-011-pilot-graphify-code-navigation.md) | Proposed | A/B-pilot Graphify as a local structural navigation layer. |
+
 ## Historical Decisions
 
 | ADR                                                | Status     | Decision                                                  |

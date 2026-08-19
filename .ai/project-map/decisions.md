@@ -1,10 +1,22 @@
 # Architectural Decisions
 
-Last verified: 2026-06-08
+Last verified: 2026-08-19
 
 ## Static Phrase Packs For MVP
 
 Phrase packs live in `packages/data/*.json` and are imported at build time through the phrase entity. This keeps the first version offline-friendly and simple.
+
+## Polite Clear Is A Validation Concept
+
+Polite Clear (`Зрозумій лист`) is the recommended E1 hypothesis for further discovery, not a validated product.
+The isolated `/clear` route is a mobile-first, fictional-data concept used to make source-linked explanations, critical
+fields, checklist steps, reminder previews, and neutral reply previews concrete during interviews. It has no document
+upload, OCR, AI, backend, payment, persistence, real reminder, or submission capability, and it is not linked from the
+main phrase-browser journey.
+
+The next eligible step is E2 behavior research under `.ai/product-discovery`, not a broad production build. Pricing,
+distribution, sensitive-document handling, and product-direction decisions remain hypotheses that require evidence and
+human approval.
 
 ## FSD In The Web App
 
@@ -60,6 +72,12 @@ check, and web E2E. Vercel preview deploys run from `release/a.b.c.d` branches, 
 the web Vercel project disables automatic Git deploys so Actions owns deployment. Release automation stores the release
 version only in `version.json` and creates `release/a.b.c.d` branches.
 
+This describes the intended architecture, not a verified production gate. Read-only inspection on 2026-08-19 found
+`main` and the GitHub Production environment unprotected, while the production workflow triggered on every push to
+`main`. The latest observed production run (`27108973173`) failed during Vercel project-settings retrieval. Production
+CD is policy-blocked and unverified until a human-approved infrastructure change enforces review/checks and a deployment
+is successfully verified; current GitHub settings do not technically prevent an unsafe push-triggered attempt.
+
 ## Manual AI Code Review
 
 AI code review is a manual PR gate using the repo-tracked `.codex/skills/code-review` skill and PR checklist. CI does
@@ -97,23 +115,36 @@ check the coverage matrix, right-size the workflow, simulate the needed fullstac
 templates, pass relevant quality gates, and require human approval for production, sensitive data, auth, payments,
 security exceptions, and major architecture decisions.
 
+New product, segment, pricing, and monetization work also uses `.ai/ai-sdlc/discovery-validation.md`: E0-E4 evidence,
+recent behavior and alternatives, distribution access, willingness-to-pay, disconfirming evidence, and predeclared
+pass/ambiguous/fail experiment thresholds constrain substantial implementation. Decisions use
+`Continue`/`Revise`/`Pause`/`Stop`. Templates are scaffolding, not evidence that a gate passed.
+
 ## AI Fullstack Team Completeness
 
 Polite verifies managed fullstack team completeness through `.ai/ai-sdlc/completeness-audit.md`. A team is considered
-complete only when every important lifecycle responsibility has an owner, input, output, quality gate, and evidence. The
-current verdict is a substantially complete operational baseline with no obvious ownerless lifecycle responsibility.
+complete only when every important lifecycle responsibility has an owner, input, output, quality gate, and operational
+evidence. The current verdict is a documented baseline with critical operational gaps, including unvalidated paid-product
+demand, unprotected/unverified production delivery, missing mobile release operations, and incomplete content and
+linguistic governance.
 
 ## AI Pull Request Lifecycle
 
-Pull request lifecycle is an explicit AI SDLC responsibility owned by the AI PR Owner and AI PR Reviewer. Completed
-pushed work must create or update a PR, pass PR review with severity-ranked findings resolved, approved, or documented
-as residual risk, and merge the PR when gates pass. If merge is blocked, the blocker and next action must be recorded.
+Pull request lifecycle is an explicit AI SDLC responsibility owned by the AI PR Owner and AI PR Reviewer when the user
+authorizes those external actions for the current task. A local-ready result can become PR-ready without being pushed;
+PR creation/update, review, merge, publish, and deploy remain distinct evidence states. When authorized, severity-ranked
+findings must be resolved, approved, or recorded as residual risk before merge readiness.
 
 ## ADR Operating Policy And Decision Records
 
 Architecture decisions are governed by `.ai/ai-sdlc/adr.md` and stored in `.ai/ai-sdlc/adr/`. Accepted ADRs are the
 authoritative decision memory for architecture, platform, AI, security, production, and governance choices; the project
 map summarizes only navigation-relevant decisions.
+
+ADR-004 remains the active decision for Project Cartographer. ADR-011 is Proposed and non-governing: it specifies a
+12-task A/B pilot for local, code-only Graphify structural navigation with token, recall, freshness, safety, and parser
+acceptance criteria. It neither adopts Graphify nor replaces the curated map. A separate accepted superseding ADR would
+be required after a passing pilot.
 
 ## RAG-Ready Project Knowledge Strategy
 
@@ -122,12 +153,15 @@ citations, indexing, prompt-injection controls, and retrieval evaluation.
 
 ## Local Project Knowledge Retrieval
 
-Polite now has local automated project-knowledge retrieval under `.ai/tools/project-knowledge` and
-`.ai/project-knowledge`. It builds a gitignored JSON index from allowlisted sources, uses local TF-IDF/cosine ranking,
-and exposes `yarn knowledge:index`, `yarn knowledge:search`, and `yarn knowledge:evaluate`. External embedding
-providers, vector databases, product RAG, and LLM-generated answers are still not implemented and require a new ADR,
-security/privacy review, evals, rollback path, and human approval when high-risk sources or user-facing output are
-involved.
+Polite has local automated project-knowledge retrieval under `.ai/tools/project-knowledge` and
+`.ai/project-knowledge`. Version 2 expands the allowlist to product discovery, mobile source/config, GitHub workflow
+configuration, and relevant root tooling. It derives ADR authority from each record's actual `Status:`, so only Accepted
+records are governing and Proposed or historical records cannot masquerade as accepted.
+
+The search path checks index version, exact allowlisted file set, and source mtimes; stale or missing search indexes are
+rebuilt only in memory for that query. Evaluation requires and tests a fresh persisted index, failing with an instruction
+to run `yarn knowledge:index` otherwise. External embeddings, vector databases, product RAG, and LLM-generated answers
+remain unimplemented and require a new ADR, security/privacy review, evals, rollback, and human approval.
 
 ## Branch-Per-Task Workflow
 
@@ -142,8 +176,8 @@ not be created unless the user explicitly asks for a worktree.
 Commit messages should always be drafted through the global `draft-commit-message` skill. The workflow must inspect git
 state, classify in-scope and out-of-scope changes, and produce a Conventional Commit message that follows project rules.
 
-## Post-Task Push Policy
+## External Action Authority
 
-After a completed and verified task, agents should commit and push finished changes without waiting for an extra user
-instruction. If readiness, scope, verification, safety, approval, or repository state is uncertain, agents must not push
-silently and must ask the user before pushing.
+Local completion does not authorize commit, push, pull-request creation/update, merge, publish, or deploy. Each external
+action must be explicitly authorized for the current task. Handoffs report the truthful delivery state: local-ready,
+PR-ready, merge-ready, or released.

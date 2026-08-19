@@ -231,6 +231,11 @@ The Polite ADR set records current project-level decisions:
 - ADR-007: Adopt a RAG-ready knowledge retrieval policy.
 - ADR-008: Use local project knowledge retrieval.
 - ADR-009: Use Yarn 4 and the web/RN test automation stack.
+- ADR-010: Use GitHub Actions for Vercel deploys and review gates.
+
+Proposed and therefore non-governing:
+
+- ADR-011: Pilot Graphify for local structural code navigation while ADR-004 remains active.
 
 Future examples that would require ADRs:
 

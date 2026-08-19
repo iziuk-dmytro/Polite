@@ -34,6 +34,14 @@ Every environment should document:
 
 Use `templates/environment-doc.md`.
 
+## Current Production Status
+
+As observed on 2026-08-19, the documented production approval is not enforced: `main` is unprotected, the GitHub
+Production environment has no protection rules, and the production workflow deploys on every push to `main`. The latest
+observed production run failed during Vercel project-settings retrieval. Treat production CD as policy-blocked and
+unverified, but note that GitHub does not technically enforce that block. Changing branch/environment protection or the
+workflow requires explicit human approval.
+
 ## Local Verification
 
 Baseline commands:
