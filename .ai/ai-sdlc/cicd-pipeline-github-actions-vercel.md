@@ -9,17 +9,17 @@
 
 ## Stages
 
-| Stage          | Command/action                                            | Required   | Notes                                                                        |
-| -------------- | --------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
-| Install        | `corepack yarn install --immutable`                       | Yes        | Runs from repository root.                                                   |
-| Lint           | `yarn lint`                                               | Yes        | Uses root ESLint flat config.                                                |
-| Typecheck      | `yarn typecheck`                                          | Yes        | Checks web, mobile, and shared package.                                      |
-| Test           | `yarn test:coverage`                                      | Yes        | Runs Vitest and Jest coverage.                                               |
-| Build          | `yarn build`                                              | Yes        | Runs Turbo build.                                                            |
-| Format         | `yarn format:check`                                       | Yes        | Prettier remains formatting source of truth.                                 |
-| Web E2E        | `yarn test:e2e:web`                                       | Yes for CI | Installs Playwright browsers in CI.                                          |
-| Preview deploy | `vercel pull`, `vercel build`, `vercel deploy --prebuilt` | Yes on PRs | Runs from the repository root so Vercel applies `apps/web` exactly once.     |
-| Preview smoke  | `curl --fail --location <preview-url>`                    | Yes on PRs | Retries the deployed URL before the workflow publishes it in the PR comment. |
+| Stage          | Command/action                                            | Required   | Notes                                                                          |
+| -------------- | --------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------ |
+| Install        | `corepack yarn install --immutable`                       | Yes        | Runs from repository root.                                                     |
+| Lint           | `yarn lint`                                               | Yes        | Uses root ESLint flat config.                                                  |
+| Typecheck      | `yarn typecheck`                                          | Yes        | Checks web, mobile, and shared package.                                        |
+| Test           | `yarn test:coverage`                                      | Yes        | Runs Vitest and Jest coverage.                                                 |
+| Build          | `yarn build`                                              | Yes        | Runs Turbo build.                                                              |
+| Format         | `yarn format:check`                                       | Yes        | Prettier remains formatting source of truth.                                   |
+| Web E2E        | `yarn test:e2e:web`                                       | Yes for CI | Installs Playwright browsers in CI.                                            |
+| Preview deploy | `vercel pull`, `vercel build`, `vercel deploy --prebuilt` | Yes on PRs | Runs from the repository root so Vercel applies `apps/web` exactly once.       |
+| Preview smoke  | `vercel curl / --deployment <preview-url>`                | Yes on PRs | Bypasses Vercel protection and retries the deployed app before the PR comment. |
 
 ## Environment Variables
 

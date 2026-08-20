@@ -696,4 +696,5 @@ Notes:
 
 - Vercel keeps `apps/web` as the project Root Directory, so Actions runs Vercel CLI from the repository root to avoid
   resolving `apps/web/apps/web`.
-- Preview deployment evidence is published only after the deployed URL returns a successful HTTP response.
+- Preview deployment evidence is published only after `vercel curl` bypasses Vercel Authentication and the deployed
+  application returns a successful HTTP response.

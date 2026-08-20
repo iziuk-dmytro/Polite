@@ -91,11 +91,12 @@ PR preview deploys use:
 vercel pull --yes --environment=preview --scope="$VERCEL_SCOPE"
 vercel build --scope="$VERCEL_SCOPE"
 vercel deploy --prebuilt --scope="$VERCEL_SCOPE"
-curl --fail --location "$PREVIEW_URL"
+vercel curl / --deployment "$PREVIEW_URL" --scope="$VERCEL_SCOPE"
 ```
 
 The workflow runs these commands from the repository root and writes or updates one PR comment marked with
-`<!-- polite-vercel-preview -->` only after the HTTP smoke check succeeds.
+`<!-- polite-vercel-preview -->` only after the HTTP smoke check succeeds. `vercel curl` obtains the deployment
+protection bypass required to test the application instead of following the Vercel login redirect.
 
 ## Rollback Or Reversal
 
