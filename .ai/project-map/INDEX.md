@@ -1,6 +1,6 @@
 # Polite Project Map
 
-Last verified: 2026-06-08
+Last verified: 2026-08-21
 
 ## Stack
 
@@ -12,7 +12,8 @@ Last verified: 2026-06-08
   thresholds.
 - E2E uses Playwright for the web app and Maestro/EAS Workflows for native iOS/Android mobile journeys.
 - CI/CD uses GitHub Actions for root verification plus Vercel CLI preview deploys from same-repository PRs targeting
-  `main`; merging to `main` does not automatically deploy production.
+  `main`; protected `main` requires verification, preview, and preview-comment checks, and merging does not deploy
+  production automatically.
 - Web app: Next.js 16, React 19, TypeScript strict mode, Tailwind CSS 4, next-intl.
 - Mobile app: Expo SDK 56, React 19, React Native 0.85, TypeScript strict mode.
 - Shared packages: phrase data JSON under `packages/data`, platform helpers and domain types under `packages/shared`.
@@ -24,10 +25,11 @@ polite/
 ├── AGENTS.md             # Project agent instructions and required workflows
 ├── .ai/
 │   ├── ai-sdlc/          # Managed AI fullstack team operating model
+│   ├── product-discovery/ # Applied, evidence-leveled product discovery
 │   └── project-map/      # Incremental codebase map
 ├── apps/web/
-│   ├── src/app/             # Next.js app route, layout, metadata, global CSS
-│   ├── src/widgets/         # Composed page-level UI
+│   ├── src/app/             # Next.js routes, including / and the isolated /clear concept
+│   ├── src/widgets/         # Phrase browser and Polite Clear concept widgets
 │   ├── src/entities/        # Domain public APIs for phrase packs/types
 │   └── src/shared/          # i18n, browser helpers, shared UI primitives
 ├── apps/mobile/
@@ -49,6 +51,7 @@ import through slice/segment public APIs.
 | Area                       | Key files                                                                                                                                  |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Web route and metadata     | `apps/web/src/app/page.tsx`, `apps/web/src/app/layout.tsx`                                                                                 |
+| Polite Clear concept       | `apps/web/src/app/clear/page.tsx`, `apps/web/src/widgets/clear-demo/`, `.ai/product-discovery/2026-08-19-polite-clear-prototype-brief.md`  |
 | Mobile app root            | `apps/mobile/index.ts`, `apps/mobile/src/app/app.tsx`                                                                                      |
 | Phrase browser workflow    | `apps/web/src/widgets/phrase-browser/ui/phrase-browser.tsx`                                                                                |
 | Mobile phrase workflow     | `apps/mobile/src/widgets/phrase-browser/ui/phrase-browser.tsx`                                                                             |
@@ -69,7 +72,8 @@ import through slice/segment public APIs.
 | Tooling config             | `.yarnrc.yml`, `yarn.lock`, `vitest.config.ts`, `playwright.config.ts`, `eslint.config.mjs`, `package.json`, `turbo.json`                  |
 | Web config                 | `apps/web/next.config.mjs`, `apps/web/tsconfig.json`, `apps/web/package.json`, `tests/e2e/web/phrase-browser.spec.ts`                      |
 | Mobile config              | `apps/mobile/app.json`, `apps/mobile/babel.config.js`, `apps/mobile/metro.config.js`, `apps/mobile/jest.config.js`, `apps/mobile/eas.json` |
-| AI SDLC operating model    | `.ai/ai-sdlc/README.md`, `.ai/ai-sdlc/coverage-matrix.md`, `.ai/ai-sdlc/workflow.md`                                                       |
+| AI SDLC operating model    | `.ai/ai-sdlc/README.md`, `.ai/ai-sdlc/coverage-matrix.md`, `.ai/ai-sdlc/workflow.md`, `.ai/ai-sdlc/discovery-validation.md`                |
+| Product discovery evidence | `.ai/product-discovery/README.md`, `.ai/product-discovery/2026-08-19-polite-clear-opportunity-brief.md`                                    |
 | AI team completeness       | `.ai/ai-sdlc/completeness-audit.md`, `.ai/ai-sdlc/templates/team-completeness-audit.md`                                                    |
 | Product, BA, architecture  | `.ai/ai-sdlc/product-business.md`, `.ai/ai-sdlc/business-analysis.md`, `.ai/ai-sdlc/architecture.md`                                       |
 | Engineering and governance | `.ai/ai-sdlc/engineering.md`, `.ai/ai-sdlc/ai-development-policy.md`, `.ai/ai-sdlc/governance.md`                                          |
@@ -88,25 +92,34 @@ import through slice/segment public APIs.
 2. `PhraseBrowser` reads static packs from `@entities/phrase`, owns local selected-pack, query, and large-text state.
 3. Filtering uses `filterPhrases` from `packages/shared/src/lib` and is memoized from the active pack and query.
 4. `PhraseCard` invokes `speak` and `copyText` through `@shared/lib/browser`.
-5. `next-intl` reads the locale from the `locale` cookie through `@shared/core/i18n/request`, then provides messages to
+5. `/clear` renders the isolated, mobile-first `ClearDemo` validation concept with fictional Slovak notice data,
+   source-linked fields, a local checklist, reminder/reply previews, and `uk`/`en` UI copy. It has no upload, OCR, AI,
+   backend, payment, or automatic submission flow.
+6. `next-intl` reads the locale from the `locale` cookie through `@shared/core/i18n/request`, then provides messages to
    the app layout.
-6. `PhraseToolbar` switches interface locale by updating the locale cookie and reloading the current route; routes stay
-   prefix-free.
-7. UI copy comes from `@shared/core/i18n`; phrase pack content remains backend/content data in `packages/data`.
-8. `apps/mobile` registers an Expo root component, provides client-local `uk`/`en` interface localization, renders the RN
+7. `PhraseToolbar` and `ClearDemo` switch interface locale by updating the locale cookie and reloading the current
+   route; routes stay prefix-free.
+8. UI copy comes from `@shared/core/i18n`; phrase pack content remains backend/content data in `packages/data`.
+9. `apps/mobile` registers an Expo root component, provides client-local `uk`/`en` interface localization, renders the RN
    `PhraseBrowser`, reads the same static packs, and uses Expo Clipboard/Speech modules for copy and TTS parity with the
    web app.
-9. Non-trivial AI-assisted work follows `AGENTS.md` into `.ai/ai-sdlc`, checks `coverage-matrix.md`, retrieves context
-   through the RAG/source-priority policy, checks accepted ADRs, applies the relevant product, BA, architecture,
-   engineering, PR lifecycle, QA, DevOps, security, governance, and template artifacts, then passes quality gates and
-   human approval gates before implementation, pull request merge, or release.
-10. GitHub Actions runs root verification on PRs and pushes, deploys and smoke-checks Vercel previews for
-    same-repository PRs targeting `main`, comments the verified preview URL on the PR, and keeps AI code review as a
-    manual `.codex/skills/code-review` PR step.
+10. New product work follows the E0-E4 evidence ladder in `discovery-validation.md` and records problem behavior,
+    alternatives, distribution, willingness-to-pay, pass/ambiguous/fail thresholds, and disconfirming evidence before a
+    substantial build. Polite Clear is currently E1; `/clear` is a learning prototype, not validation evidence by itself.
+11. Non-trivial AI-assisted work follows concise `AGENTS.md` into `.ai/ai-sdlc`, checks the coverage matrix, current
+    source, actual accepted ADRs, relevant role reviews, and quality/human gates. Commit, push, PR, merge, publish, and
+    deploy actions each require explicit authority for the current task.
+12. Local project-knowledge retrieval v2 checks the persisted index version, exact allowlisted file set, and source
+    modification times. Search can rebuild stale context in memory; evaluation requires a fresh persisted index.
+13. GitHub Actions runs root verification on PRs and pushes, deploys and smoke-checks Vercel previews for
+    same-repository PRs targeting `main`, and comments the verified URL on the PR. Protected `main` requires both
+    deployment checks plus `Verify`; production is not deployed automatically.
 
 ## Known Decisions
 
 - Static phrase packs remain the MVP data source.
+- Polite Clear is an E1, mobile-first validation concept at `/clear`, not a validated or production-ready product. Its
+  fictional demo does not process documents or prove demand, willingness to pay, or safe extraction quality.
 - The web app is organized by FSD layers under `apps/web/src`.
 - The mobile app mirrors the web phrase browser under `apps/mobile/src` with FSD-style app/widgets/entities/shared
   layers.
@@ -128,7 +141,8 @@ import through slice/segment public APIs.
   mobile journeys where simulator/emulator or EAS infrastructure is available.
 - GitHub Actions is the CI/CD orchestrator: CI verifies root Yarn checks, Vercel preview deploys and HTTP smoke checks
   run for same-repository PRs targeting `main`, verified preview URLs are posted to PR comments, and Vercel Git
-  auto-deploys are disabled for the web project.
+  auto-deploys are disabled for the web project. `main` requires verification, preview, and preview-comment checks;
+  production is a separate human-approved action without an automated repository workflow.
 - Release automation uses `version.json` as the only release version source and creates `release/a.b.c.d` branches.
 - Manual AI code review uses the repo-tracked `.codex/skills/code-review` skill and PR checklist; CI intentionally does
   not call an AI API.
@@ -136,18 +150,21 @@ import through slice/segment public APIs.
   `apps/api`; OpenAPI should be the contract boundary between that backend and the TypeScript clients.
 - AI-assisted delivery uses `.ai/ai-sdlc` as a comprehensive managed fullstack team operating model with coverage matrix,
   role playbooks, lifecycle gates, QA strategy, DevOps/release practice, security/risk review, governance, and templates.
-- AI fullstack team completeness is audited by checking every lifecycle stage for owner, input, output, quality gate, and
-  evidence; current verdict is a substantially complete operational baseline.
-- Completed pushed work requires an explicit pull request lifecycle: create or update PR, run AI PR Reviewer review, and
-  merge when gates pass or document the merge blocker.
-- Accepted ADRs in `.ai/ai-sdlc/adr/` are the authoritative architecture decision log; `.ai/project-map/decisions.md`
-  summarizes project-map relevant decisions.
+- AI fullstack team completeness is audited by checking every lifecycle stage for owner, input, output, quality gate,
+  and operational evidence; the current verdict is a documented baseline with critical operational gaps.
+- Product discovery uses explicit E0-E4 evidence, distribution, willingness-to-pay, pass/ambiguous/fail experiment
+  thresholds, and `Continue`/`Revise`/`Pause`/`Stop` decisions. Current Polite paid-product evidence remains E1 or below.
+- Local-ready work can prepare a PR-ready handoff, but commit, push, PR creation/update, merge, publish, and deploy are
+  external actions that require explicit authority for the current task.
+- ADRs whose actual status is `Accepted` in `.ai/ai-sdlc/adr/` are the authoritative architecture decision log;
+  `.ai/project-map/decisions.md` summarizes project-map relevant decisions.
+- ADR-004 remains active. ADR-012 is Proposed and defines only a measured local Graphify A/B pilot; it does not approve
+  Graphify adoption or replacement of Project Cartographer.
 - Current RAG posture includes local project-knowledge retrieval through `.ai/tools/project-knowledge`; external
   provider/vector database/product RAG is not implemented and requires ADR, evals, security/privacy review, and approval
   before adoption.
-- Local retrieval is governed by ADR-008, exposed through Yarn knowledge scripts, and verified with
-  `.ai/project-knowledge/eval-cases.json`.
+- Local retrieval is governed by ADR-008 and exposed through Yarn knowledge scripts. Version 2 expands the allowlist,
+  checks persisted-index freshness, evaluates the persisted artifact, and derives ADR authority from actual status.
 - Every new task starts on a new dedicated `polite/` branch; reuse an existing branch only for clear continuations of
   the same task or PR, and ask when task boundaries are unclear.
-- Completed and verified tasks should be committed and pushed automatically; if readiness or safety is uncertain, ask
-  before pushing.
+- Local completion never implies authority to commit, push, create/update a PR, merge, publish, or deploy.

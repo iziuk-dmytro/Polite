@@ -10,9 +10,15 @@
     "expectedPaths": [".ai/ai-sdlc/adr.md", ".ai/ai-sdlc/adr/README.md"]
   },
   {
-    "id": "post-task-push-policy",
-    "query": "When should agents commit and push after completed verified tasks?",
-    "expectedPaths": ["AGENTS.md", ".ai/project-map/decisions.md"]
+    "id": "superseded-adr-authority",
+    "query": "Which npm workspace architecture decision was superseded by the Yarn 4 test automation ADR?",
+    "expectedPaths": [".ai/ai-sdlc/adr/adr-001-npm-workspace-nextjs-web-app.md"],
+    "expectedAuthorityLevel": "historical-adr"
+  },
+  {
+    "id": "external-action-authority",
+    "query": "When may agents commit, push, create a pull request, merge, publish, or deploy after a locally verified task?",
+    "expectedPaths": ["AGENTS.md", ".ai/ai-sdlc/ai-development-policy.md", ".ai/ai-sdlc/governance.md", ".ai/project-map/decisions.md"]
   },
   {
     "id": "task-branch-policy",
@@ -47,5 +53,32 @@
     "id": "pr-lifecycle-role-gates",
     "query": "Which AI SDLC roles create review and merge pull requests?",
     "expectedPaths": [".ai/ai-sdlc/roles.md", ".ai/ai-sdlc/quality-gates.md", ".ai/ai-sdlc/governance.md", ".ai/project-map/decisions.md"]
+  },
+  {
+    "id": "mobile-phrase-browser",
+    "query": "Which mobile SafeAreaView uses keyboardShouldPersistTaps and renders the phrase-card-list with an anti-stupor action?",
+    "expectedPaths": ["apps/mobile/src/widgets/phrase-browser/ui/phrase-browser.tsx"]
+  },
+  {
+    "id": "vercel-pr-preview-workflow",
+    "query": "Which GitHub workflow deploys and smoke-checks Vercel previews for same-repository pull requests?",
+    "expectedPaths": [".github/workflows/vercel-preview.yml", ".ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md"]
+  },
+  {
+    "id": "polite-clear-evidence",
+    "query": "Polite Clear current E1 opportunity decision recent-letter behavior interviews",
+    "expectedPaths": [".ai/product-discovery/2026-08-19-polite-clear-opportunity-brief.md", ".ai/product-discovery/2026-08-19-polite-clear-experiment-01.md"]
+  },
+  {
+    "id": "graphify-pilot-status",
+    "query": "Is Graphify accepted as the project navigation replacement or only proposed for a measured A/B pilot?",
+    "expectedPaths": [".ai/ai-sdlc/adr/adr-012-pilot-graphify-code-navigation.md"],
+    "expectedAuthorityLevel": "proposed-adr"
+  },
+  {
+    "id": "manual-ai-review-adr-authority",
+    "query": "Which accepted ADR keeps AI code review manual and avoids calling a paid AI API from CI?",
+    "expectedPaths": [".ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md"],
+    "expectedAuthorityLevel": "accepted-adr"
   }
 ]

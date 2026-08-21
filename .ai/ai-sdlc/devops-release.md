@@ -34,6 +34,14 @@ Every environment should document:
 
 Use `templates/environment-doc.md`.
 
+## Current Production Status
+
+As verified on 2026-08-21, `main` requires up-to-date `Verify`, `Deploy Preview`, and `Publish Preview Comment` checks,
+resolved conversations, and administrator enforcement; force pushes and deletion are disabled. The GitHub `Production`
+environment requires review and protected branches. ADR-011 removed the automatic production-on-`main` workflow, and
+PR #10 proved the preview deploy plus smoke-check path. Production is still a separate human-approved action with no
+automated repository path or current-release evidence, so do not describe a merge as a production release.
+
 ## Local Verification
 
 Baseline commands:

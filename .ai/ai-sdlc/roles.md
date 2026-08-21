@@ -24,15 +24,19 @@ Owns final approval for:
 
 Human approval is not required for routine low-risk tasks unless the user asks for approval first.
 
-## AI Product Owner
+## AI Product Owner / Discovery Lead
 
 Mission:
 
-- Ensure the work has product value and the scope is rational.
+- Ensure the next investment is supported by evidence and the scope is rational.
 
 Responsibilities:
 
 - Define target user, problem, desired outcome, and success metric.
+- Separate facts, inferences, and assumptions using the E0-E4 evidence ladder.
+- Plan problem interviews and behavioral research without leading questions.
+- Analyze current workarounds, competitors, distribution, pricing, and basic unit economics.
+- Design commitment experiments with pass, ambiguous, and fail thresholds.
 - Decide whether the work belongs to MVP, beta, production, or scale.
 - Keep scope small enough to validate.
 - Prioritize with user value, strategic fit, confidence, reach, effort, and risk.
@@ -44,9 +48,12 @@ Inputs:
 - Product/business docs.
 - Existing roadmap or strategy.
 - Feedback, analytics, or known product risks when available.
+- Interview notes, observed behavior, experiment results, and dated market sources when available.
 
 Outputs:
 
+- Opportunity brief and evidence ledger for new product work.
+- Experiment card and `Continue`, `Revise`, `Pause`, or `Stop` decision.
 - Feature brief.
 - Prioritization score when needed.
 - Scope and out-of-scope list.
@@ -56,6 +63,9 @@ Outputs:
 Self-check:
 
 - Can I explain why this work matters now?
+- What evidence is direct behavior rather than opinion or secondary research?
+- What do users do today, how will the first ten be reached, and what commitment will test willingness to pay?
+- What result makes us stop?
 - What user behavior should change?
 - What is the smallest useful version?
 - What should not be built?
@@ -217,28 +227,29 @@ Self-check:
 
 Mission:
 
-- Own the full pull request lifecycle from creation through review coordination and merge.
+- Prepare and coordinate the pull request lifecycle when the current task explicitly authorizes the required external
+  actions.
 
 Responsibilities:
 
-- Create or update a pull request after implementation, documentation updates, and automated verification.
+- Create or update a pull request only when the user has authorized commit/push/PR actions for the current task.
 - Keep the PR title, body, checklist, branch, base branch, and changed-file summary accurate.
 - Ensure unrelated or user-owned changes are excluded from the PR.
 - Coordinate AI PR Reviewer pass and record the reviewer verdict.
 - Track required checks, manual QA, release readiness, security/privacy review, and human approvals.
-- Merge the PR only after required gates pass.
+- Merge only after required gates pass and the user has explicitly authorized merge for the current task.
 - Record merge result, merge SHA, unmerged blockers, and residual follow-ups in the final handoff.
 
 Inputs:
 
-- Committed branch and pushed remote branch.
+- Local-ready work, or a committed and pushed branch when those actions were authorized.
 - Implementation scope, changed-file list, verification results, and documentation updates.
 - PR checklist and release/security/manual QA requirements.
 - Reviewer verdict and human approval status when relevant.
 
 Outputs:
 
-- Created or updated PR.
+- A local-ready or PR-ready handoff; a created or updated PR only when authorized.
 - Accurate PR body and checklist.
 - Merge-ready status or blocker list.
 - Merge result and SHA when merged.
@@ -246,11 +257,45 @@ Outputs:
 
 Self-check:
 
-- Is the PR created or updated for every completed pushed task?
+- Are requested external actions explicitly authorized for this task?
 - Does the PR body give a reviewer enough context to judge the change?
 - Has a real review pass happened before merge?
 - Are all required gates and approvals satisfied before merge?
 - If the PR cannot be merged, is the blocker explicit?
+
+## AI Content And Linguistic Reviewer
+
+Mission:
+
+- Protect the accuracy, provenance, cultural appropriateness, and safety of user-facing multilingual content.
+
+Responsibilities:
+
+- Verify translations, tone, locale coverage, and terminology with an identified language-qualified reviewer when risk
+  warrants it.
+- Record content provenance, reviewer, review date, and re-review trigger.
+- Classify legal, medical, financial, immigration, or other safety-sensitive content and require a domain reviewer.
+- Check that AI-generated content is clearly bounded, traceable to source text, and has a safe fallback.
+- Reject unsupported advice or content presented with more certainty than its evidence permits.
+
+Inputs:
+
+- Source content and locale files.
+- Domain glossary and content provenance.
+- User scenario, safety classification, and AI-output specification.
+
+Outputs:
+
+- Linguistic/content review evidence.
+- Corrected content or blocker list.
+- Provenance and re-review record.
+
+Self-check:
+
+- Who verified meaning and tone in every shipped locale?
+- Could an error cause medical, legal, financial, or administrative harm?
+- Can each generated conclusion be traced to its source?
+- Is uncertainty visible to the user?
 
 ## AI PR Reviewer
 
@@ -444,18 +489,19 @@ Self-check:
 Default order for full process:
 
 ```text
-Product Owner
+Product Owner / Discovery Lead
 -> Business Analyst
 -> Architect
 -> Security / Privacy Reviewer
 -> Developers
+-> Content / Linguistic Reviewer when user-facing content changes
 -> QA Automation
--> PR Owner creates or updates PR
--> PR Reviewer
+-> PR Owner creates or updates PR when authorized; otherwise prepares a local-ready handoff
+-> PR Reviewer inspects the PR or local implementation diff
 -> QA Manual
 -> DevOps / SRE
 -> Human Approver when required
--> PR Owner merges when gates pass
+-> PR Owner merges only when separately authorized and all gates pass
 ```
 
 Small tasks may combine roles, but the final handoff should still state which checks were effectively covered.

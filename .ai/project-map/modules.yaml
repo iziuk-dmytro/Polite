@@ -4,19 +4,23 @@ web-app:
   fsd_layer: app
   type: app
   depends_on:
+    - clear-demo-widget
     - phrase-browser-widget
     - shared-i18n
   key_files:
     - apps/web/src/app/page.tsx
+    - apps/web/src/app/clear/page.tsx
     - apps/web/src/app/layout.tsx
     - apps/web/src/app/styles/globals.css
     - apps/web/src/app/manifest.webmanifest
   public_api:
     - /
+    - /clear
   related_routes:
     - /
+    - /clear
     - /manifest.webmanifest
-  last_verified: 2026-06-04
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
@@ -60,6 +64,28 @@ phrase-browser-widget:
   related_routes:
     - /
   last_verified: 2026-06-08
+  confidence: high
+  needs_review: false
+
+clear-demo-widget:
+  paths:
+    - apps/web/src/widgets/clear-demo
+  fsd_layer: widgets
+  type: widget
+  depends_on:
+    - shared-i18n
+    - shared-ui
+  key_files:
+    - apps/web/src/widgets/clear-demo/index.ts
+    - apps/web/src/widgets/clear-demo/ui/clear-demo.tsx
+    - apps/web/src/widgets/clear-demo/ui/clear-demo.test.tsx
+    - apps/web/src/widgets/clear-demo/model/clear-demo.ts
+    - apps/web/src/widgets/clear-demo/model/clear-demo.test.ts
+  public_api:
+    - ClearDemo
+  related_routes:
+    - /clear
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
@@ -153,7 +179,8 @@ shared-i18n:
     - TTranslationKey
   related_routes:
     - /
-  last_verified: 2026-06-04
+    - /clear
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
@@ -205,7 +232,8 @@ shared-ui:
     - classNames
   related_routes:
     - /
-  last_verified: 2026-06-04
+    - /clear
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
@@ -379,7 +407,10 @@ web-config:
     - yarn knowledge:index
     - yarn knowledge:search
     - yarn knowledge:evaluate
-  last_verified: 2026-06-08
+  notes:
+    - Lint-staged suppresses warnings for intentionally ignored JavaScript files while preserving zero-warning lint for
+      files covered by ESLint.
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false
 
@@ -419,7 +450,15 @@ delivery-tooling:
     - yarn setup-merge-driver
   related_routes:
     - /
-  last_verified: 2026-08-19
+    - /clear
+  notes:
+    - Protected main requires GitHub Actions Verify, Deploy Preview, and Publish Preview Comment checks.
+    - Preview deployment and its Vercel-authenticated HTTP smoke check passed on PR 10.
+    - Forked PRs fail the required source guard before checkout or Vercel secret references.
+    - Preview comments publish from a separate no-checkout job that receives no Vercel secrets.
+    - Automatic production deployment is removed; production remains a separate human-approved action.
+    - The manual review checklist follows accepted ADR-011 preview and production boundaries.
+  last_verified: 2026-08-21
   confidence: high
   needs_review: false
 
@@ -478,6 +517,7 @@ ai-sdlc-operating-model:
     - .ai/ai-sdlc/coverage-matrix.md
     - .ai/ai-sdlc/completeness-audit.md
     - .ai/ai-sdlc/workflow.md
+    - .ai/ai-sdlc/discovery-validation.md
     - .ai/ai-sdlc/product-business.md
     - .ai/ai-sdlc/business-analysis.md
     - .ai/ai-sdlc/architecture.md
@@ -486,6 +526,7 @@ ai-sdlc-operating-model:
     - .ai/ai-sdlc/adr/adr-009-yarn-4-test-automation-stack.md
     - .ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md
     - .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+    - .ai/ai-sdlc/adr/adr-012-pilot-graphify-code-navigation.md
     - .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
     - .ai/ai-sdlc/rag-strategy.md
     - .ai/ai-sdlc/ai-features/local-project-knowledge-retrieval.md
@@ -503,9 +544,13 @@ ai-sdlc-operating-model:
     - .ai/ai-sdlc/devops-release.md
     - .ai/ai-sdlc/security-risk.md
     - .ai/ai-sdlc/governance.md
+    - .ai/ai-sdlc/templates/opportunity-brief.md
+    - .ai/ai-sdlc/templates/experiment-card.md
   public_api:
     - AI SDLC coverage matrix
     - AI SDLC managed fullstack team workflow
+    - Product discovery evidence ladder and opportunity gate
+    - Willingness-to-pay and distribution experiment gates
     - Product and business documentation
     - Business analysis documentation
     - Architecture and engineering playbooks
@@ -516,13 +561,13 @@ ai-sdlc-operating-model:
     - Manual and automation QA strategy
     - DevOps, release, security, privacy, and AI risk playbooks
     - Architecture decision record operating policy
-    - Accepted ADR decision log
+    - Accepted ADR decision log and non-governing proposed ADR register
     - RAG and project knowledge retrieval strategy
     - AI feature specifications and retrieval evaluations
     - Security reviews and threat models
-    - AI fullstack team completeness audit
+    - AI fullstack team completeness audit with operational-evidence maturity levels
     - Branch-per-task policy
-    - Post-task commit and push policy
+    - Explicit current-task authority for commit, push, PR, merge, publish, and deploy actions
     - Commit message drafting convention
     - Root shared ownership policy
     - Yarn 4 and web/RN test automation baseline
@@ -530,7 +575,10 @@ ai-sdlc-operating-model:
     - Manual AI code review policy
     - Reusable artifact templates
   related_routes: []
-  last_verified: 2026-06-08
+  notes:
+    - The current completeness verdict is a documented baseline with critical operational gaps.
+    - ADR-004 remains active; proposed ADR-012 defines only a bounded Graphify A/B pilot.
+  last_verified: 2026-08-21
   confidence: high
   needs_review: false
 
@@ -549,12 +597,44 @@ project-knowledge-retrieval:
     - .ai/tools/project-knowledge/shared.mjs
     - .ai/tools/project-knowledge/index.mjs
     - .ai/tools/project-knowledge/search.mjs
+    - .ai/tools/project-knowledge/search.test.mjs
     - .ai/tools/project-knowledge/evaluate.mjs
   public_api:
     - yarn knowledge:index
-    - yarn knowledge:search
-    - yarn knowledge:evaluate
+    - yarn knowledge:search with stale-index in-memory fallback
+    - yarn knowledge:evaluate against a required fresh persisted index
+    - ADR authority metadata derived from each record's actual status
+    - persisted-index shape validation with Node regression coverage
   related_routes: []
-  last_verified: 2026-06-08
+  notes:
+    - Version 2 indexes the expanded allowlist including mobile, GitHub workflow, and product-discovery sources.
+    - Shape/freshness checks validate index fields and weights, version, exact allowlisted files, timestamps, and source
+      modification times.
+  last_verified: 2026-08-21
+  confidence: high
+  needs_review: false
+
+product-discovery:
+  paths:
+    - .ai/product-discovery
+  fsd_layer: app
+  type: service
+  depends_on:
+    - ai-sdlc-operating-model
+  key_files:
+    - .ai/product-discovery/README.md
+    - .ai/product-discovery/2026-08-19-polite-clear-opportunity-brief.md
+    - .ai/product-discovery/2026-08-19-polite-clear-experiment-01.md
+    - .ai/product-discovery/2026-08-19-polite-clear-prototype-brief.md
+  public_api:
+    - Polite Clear E1 opportunity evidence
+    - E2 behavior interview experiment
+    - /clear validation prototype scope
+  related_routes:
+    - /clear
+  notes:
+    - Status is continue discovery at E1; no target-user, payment, or retention validation exists yet.
+    - Sensitive-document processing, pricing tests, and product-direction changes require human approval.
+  last_verified: 2026-08-19
   confidence: high
   needs_review: false

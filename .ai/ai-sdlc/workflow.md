@@ -9,6 +9,7 @@ Classify every task before implementation.
 
 | Work type                 | Examples                                                | Default path                            |
 | ------------------------- | ------------------------------------------------------- | --------------------------------------- |
+| Product discovery         | New product, segment, pricing, monetization             | Discovery evidence and experiments      |
 | Low-risk docs or copy     | Typo, wording, local doc update                         | Lightweight                             |
 | Local UI or helper change | Small component fix, pure helper refactor               | Lightweight or standard                 |
 | Feature                   | New user capability or flow                             | Standard                                |
@@ -20,7 +21,8 @@ Classify every task before implementation.
 
 ## Context Retrieval Rule
 
-Before implementation, retrieve the smallest authoritative context set that can support a correct decision.
+Before implementation, retrieve the required ADR-004 baseline, then add only the smallest authoritative context set that
+can support a correct decision.
 
 Required baseline:
 
@@ -66,11 +68,11 @@ Questions:
 - Does this touch production, secrets, sensitive data, auth, payments, or architecture?
 - Is human approval required before implementation?
 
-## Stage 2: Product Validation
+## Stage 2: Opportunity Discovery And Product Validation
 
 Goal:
 
-- Confirm the work is worth doing now.
+- Separate facts from assumptions and confirm that the work is worth testing or building now.
 
 Owner:
 
@@ -78,6 +80,7 @@ Owner:
 
 Required for:
 
+- New products, user segments, pricing, or monetization.
 - Features.
 - Roadmap changes.
 - User-flow changes.
@@ -86,13 +89,26 @@ Required for:
 Pass criteria:
 
 - Target user is clear.
-- User or business outcome is clear.
+- Pain, current workaround, user or business outcome, and evidence level are clear.
 - Scope is bounded.
 - Success metric or learning goal is known.
+- Competitors and substitute behaviors were checked with dated sources.
+- A plausible acquisition channel and willingness-to-pay hypothesis are named for commercial work.
+- The next experiment has `Continue`, `Revise`, `Pause`, and `Stop` thresholds.
 - Out-of-scope items are explicit.
 
-Artifact:
+Rules for a new product or material product-direction change:
 
+- Follow `discovery-validation.md` and label every important claim E0-E4.
+- Secondary research (E1) may justify interviews or a prototype, but not a substantial production build.
+- Before a substantial build, collect direct behavioral evidence (E2) and run a real commitment test (E3).
+- Do not describe interest, downloads, or AI-generated research as willingness to pay.
+- Record a `Continue`, `Revise`, `Pause`, or `Stop` decision with the supporting evidence.
+
+Artifacts:
+
+- `templates/opportunity-brief.md` for a new product, segment, or monetization hypothesis.
+- `templates/experiment-card.md` for each validation experiment.
 - `templates/feature-brief.md` for feature work.
 - `templates/prioritization-score.md` for roadmap decisions.
 
@@ -278,7 +294,7 @@ Goal:
 
 Required updates:
 
-- Project map according to `project-cartographer`.
+- Project map according to ADR-004 and the Polite map trigger rules.
 - ADR or RFC when triggered.
 - QA docs when testing strategy changes.
 - Security docs when risk posture changes.
@@ -416,6 +432,7 @@ Owner:
 Required for:
 
 - Completed, verified, reviewed, and merge-ready pull requests.
+- Only tasks with explicit current-task authority to merge.
 
 Pass criteria:
 
@@ -424,6 +441,8 @@ Pass criteria:
 - Manual QA and release readiness are complete when applicable.
 - Human approval exists for production, high-risk, security, privacy, auth, payments, infrastructure, or major
   architecture changes.
+- Explicit merge authority exists for the current task; prior permission to edit, commit, push, or open a PR is not
+  merge authority.
 - Merge method is appropriate for repository policy.
 - Merge result, SHA, and remaining follow-ups are recorded in the final handoff.
 
@@ -473,6 +492,8 @@ A task is ready when:
 - Acceptance criteria are testable.
 - Affected modules are identified or discoverable from the project map.
 - Required artifacts are present or intentionally scoped out.
+- New product work has a recorded evidence level and next experiment decision; substantial builds have completed E2
+  behavior evidence and completed E3 commitment evidence.
 - Human approvals are identified.
 - Verification path is known.
 

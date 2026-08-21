@@ -8,7 +8,7 @@
 
 ## Preview
 
-- [ ] Vercel preview URL is posted by GitHub Actions or preview deployment is documented as not applicable.
+- [ ] Vercel preview URL is posted by GitHub Actions and reviewed before merge.
 
 ## Manual Code Review
 

@@ -6,7 +6,7 @@ Date: 2026-06-08
 
 Owner: AI Architect / AI DevOps / AI PR Reviewer
 
-Supersedes: ADR-010 production-on-main deployment trigger
+Supersedes: ADR-010 release-branch preview and production-on-main deployment triggers only
 
 Related work: `.github/workflows/vercel-preview.yml`, `apps/web/vercel.json`, `.github/pull_request_template.md`
 
@@ -74,14 +74,17 @@ Positive:
 Negative or trade-offs:
 
 - Preview deploys require GitHub Vercel secrets to be available to the PR workflow.
-- Forked PRs are intentionally skipped by the preview workflow to avoid exposing secrets.
+- Forked PRs fail the required source-policy step and must be reproduced on a trusted same-repository branch before
+  merge.
 - Production deployment is manual or future-defined until another ADR changes it.
 
 ## Security And Privacy Impact
 
-The workflow only deploys previews for PRs whose head repository matches the base repository, so Vercel secrets are not
-used for forked pull requests. Vercel secrets remain in GitHub Secrets as `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and
-`VERCEL_PROJECT_ID`; no secret values or `.vercel` local metadata are committed.
+The required preview job fails forked pull requests at its first source-policy step, before checkout or any step that
+references Vercel secrets. Same-repository pull requests may continue to deployment. Vercel secrets remain in GitHub
+Secrets as `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`; no secret values or `.vercel` local metadata are
+committed. The deploy job has only `contents: read`; a separate no-checkout job receives `pull-requests: write` only
+after deploy and smoke success, and it receives no Vercel secrets.
 
 ## Operational Impact
 
@@ -94,9 +97,10 @@ vercel deploy --prebuilt --scope="$VERCEL_SCOPE"
 vercel curl / --deployment "$PREVIEW_URL" --scope="$VERCEL_SCOPE"
 ```
 
-The workflow runs these commands from the repository root and writes or updates one PR comment marked with
-`<!-- polite-vercel-preview -->` only after the HTTP smoke check succeeds. `vercel curl` obtains the deployment
-protection bypass required to test the application instead of following the Vercel login redirect.
+The deploy job runs these commands from the repository root and exposes the verified URL as a job output. A separate
+required job writes or updates one PR comment marked with `<!-- polite-vercel-preview -->` only after the HTTP smoke
+check succeeds. `vercel curl` obtains the deployment protection bypass required to test the application instead of
+following the Vercel login redirect.
 
 ## Rollback Or Reversal
 

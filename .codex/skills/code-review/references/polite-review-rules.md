@@ -38,7 +38,9 @@ Use this checklist for Polite PRs and local diffs. Flag only issues you are conf
 - Root verification baseline is `corepack yarn install --immutable`, `yarn lint`, `yarn typecheck`, `yarn test:coverage`, `yarn build`, and `yarn format:check`.
 - Web E2E uses Playwright. Native E2E uses Maestro/EAS when simulator, emulator, or hosted credentials are available.
 - CI/CD changes must protect secrets, avoid committing `.vercel` or environment values, and document deploy/rollback impact.
-- Vercel preview deploys come from `release/a.b.c.d`; production deploys come from `main`.
+- Vercel preview deploys run for same-repository pull requests targeting `main`, and the preview must pass its HTTP
+  smoke check before merge.
+- Merging to `main` does not deploy production automatically; production remains a separate human-approved action.
 - Release automation uses `version.json` only and release branches must match `release/a.b.c.d`.
 - New architecture, CI/CD, release, security, or production process decisions must be reflected in ADRs and project-map updates.
 

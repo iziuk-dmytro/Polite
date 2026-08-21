@@ -194,8 +194,9 @@ Implementation is complete when:
 - Acceptance criteria pass.
 - Diff or pull request is ready for AI PR Reviewer review.
 - Verification was run or gaps are documented.
-- Pull request is created or updated for review.
-- PR reviewer findings are resolved or documented before merge/final handoff.
-- Pull request is merged when all gates pass, or merge blockers are documented.
+- Pull request is created or updated only when that external action is authorized; otherwise the local diff is reviewed.
+- Reviewer findings are resolved or documented before merge or final handoff.
+- Pull request is merged only when separately authorized and all gates pass; otherwise the delivery state and any merge
+  blockers are documented.
 - Project map is updated.
 - User-facing changes are QA-ready.

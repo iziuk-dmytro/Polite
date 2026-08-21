@@ -98,8 +98,11 @@ adr-002-short-kebab-title.md
 
 Rules:
 
-- Use the next available number.
-- Never renumber existing ADRs.
+- Use the next available number on the target/base branch.
+- Never renumber an ADR already merged into the target branch or an ADR whose status is Accepted, Rejected,
+  Superseded, or Deprecated.
+- If independently committed, unmerged Proposed ADRs collide during branch integration, keep the target branch number
+  and renumber the incoming proposal before merge; update every reference, retrieval case, and project-map entry.
 - Keep titles stable after acceptance unless the decision is clarified.
 - Use lowercase kebab-case file names.
 - Reference superseding ADRs instead of deleting old records.
@@ -231,12 +234,17 @@ The Polite ADR set records current project-level decisions:
 - ADR-007: Adopt a RAG-ready knowledge retrieval policy.
 - ADR-008: Use local project knowledge retrieval.
 - ADR-009: Use Yarn 4 and the web/RN test automation stack.
+- ADR-010: Use GitHub Actions, release versioning, and manual AI review; ADR-011 amends deployment triggers.
+- ADR-011: Deploy Vercel previews from pull requests without automatic production deployment on merge.
+
+Proposed and therefore non-governing:
+
+- ADR-012: Pilot Graphify for local structural code navigation while ADR-004 remains active.
 
 Future examples that would require ADRs:
 
 - Use PostgreSQL as primary database.
 - Use TanStack Query for backend server state after APIs exist.
-- Use GitHub Actions for CI/CD.
 - Use a specific AI model/provider.
 - Use a vector database or embedding provider for automated RAG.
 
