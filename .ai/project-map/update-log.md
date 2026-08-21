@@ -640,3 +640,61 @@ Notes:
 - Added Husky hooks, Yarn lockfile merge-driver setup, release automation backed by `version.json`, and a repo-tracked
   manual `code-review` skill.
 - CI intentionally does not call an AI API; review remains a free manual PR gate.
+
+## 2026-06-08
+
+Changed files:
+
+- .github/workflows/vercel-preview.yml
+- .github/workflows/vercel-production.yml
+- .github/pull_request_template.md
+- .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
+- .ai/ai-sdlc/devops-release.md
+- .ai/ai-sdlc/adr/README.md
+- .ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md
+- .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+- .ai/project-map/INDEX.md
+- .ai/project-map/modules.yaml
+- .ai/project-map/decisions.md
+- .ai/project-map/update-log.md
+
+Updated map files:
+
+- INDEX.md -> CI/CD stack, lookup table, main flow, and known decision now describe PR preview deploys.
+- modules.yaml -> delivery-tooling now exposes PR preview deploy with PR comments and no production workflow key file.
+- decisions.md -> GitHub Actions/Vercel decision now records PR preview deployment and no automatic production deploy on merge.
+- update-log.md -> this entry
+
+Notes:
+
+- Incremental update after replacing main-branch production deployment with pull request Vercel previews.
+- ADR-011 supersedes the ADR-010 production-on-main trigger while keeping release branch versioning unchanged.
+- Follow-up in the same branch added explicit Vercel scope handling for GitHub Actions preview deploys with the
+  `iziuks-projects` account slug.
+
+## 2026-08-19
+
+Changed files:
+
+- .github/workflows/vercel-preview.yml
+- .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
+- .ai/ai-sdlc/devops-release.md
+- .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+- .ai/project-map/INDEX.md
+- .ai/project-map/modules.yaml
+- .ai/project-map/decisions.md
+- .ai/project-map/update-log.md
+
+Updated map files:
+
+- INDEX.md -> preview delivery now includes a required HTTP smoke check before the PR comment.
+- modules.yaml -> delivery-tooling now exposes the preview smoke check and is re-verified.
+- decisions.md -> the Vercel flow now records repository-root CLI execution and smoke verification.
+- update-log.md -> this entry
+
+Notes:
+
+- Vercel keeps `apps/web` as the project Root Directory, so Actions runs Vercel CLI from the repository root to avoid
+  resolving `apps/web/apps/web`.
+- Preview deployment evidence is published only after `vercel curl` bypasses Vercel Authentication and the deployed
+  application returns a successful HTTP response.
