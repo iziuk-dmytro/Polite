@@ -757,3 +757,4 @@ Notes:
 - Made the required preview job fail forked PRs before checkout or Vercel secret references, so a skipped job cannot
   satisfy the merge gate.
 - Aligned the repo-local manual review checklist with ADR-011.
+- Posted preview comments through the REST issue-comment endpoint so the workflow needs only `issues: write`.
