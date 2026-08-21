@@ -1,6 +1,6 @@
 # Data Flow
 
-Last verified: 2026-08-19
+Last verified: 2026-08-21
 
 ## Phrase Browser
 
@@ -120,8 +120,9 @@ flowchart TD
   publish, or deploy.
 - High-risk work keeps the relevant role reviews, pull request creation, pull request review, merge readiness, artifacts,
   gates, QA strategy, security review, release readiness, rollback plan, and human approvals explicit.
-- As observed on 2026-08-19, the production workflow is not an enforced release gate: `main` and the GitHub Production
-  environment were unprotected, and the latest observed production run failed during Vercel settings retrieval.
+- As verified on 2026-08-21, `main` requires up-to-date `Verify` and `Deploy Preview` checks, resolved conversations,
+  and administrator enforcement. The `Production` environment requires review and protected branches. No workflow
+  deploys production automatically; production remains a separate human-approved action.
 
 ## Local Project Knowledge Retrieval
 
@@ -161,5 +162,5 @@ flowchart TD
 - User-facing/product RAG and external embedding/vector providers are not implemented.
 - Any future external or product RAG path still requires ADR, evaluation, security/privacy review, rollback, and human
   approval gates.
-- Proposed ADR-011 may A/B-test local Graphify structural navigation, but ADR-004 and the current project-map flow remain
+- Proposed ADR-012 may A/B-test local Graphify structural navigation, but ADR-004 and the current project-map flow remain
   active until a later accepted superseding decision.

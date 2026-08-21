@@ -60,9 +60,9 @@
     "expectedPaths": ["apps/mobile/src/widgets/phrase-browser/ui/phrase-browser.tsx"]
   },
   {
-    "id": "vercel-production-workflow",
-    "query": "Which GitHub workflow runs Vercel production pull, build, and deploy after a push to main?",
-    "expectedPaths": [".github/workflows/vercel-production.yml"]
+    "id": "vercel-pr-preview-workflow",
+    "query": "Which GitHub workflow deploys and smoke-checks Vercel previews for same-repository pull requests?",
+    "expectedPaths": [".github/workflows/vercel-preview.yml", ".ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md"]
   },
   {
     "id": "polite-clear-evidence",
@@ -72,7 +72,13 @@
   {
     "id": "graphify-pilot-status",
     "query": "Is Graphify accepted as the project navigation replacement or only proposed for a measured A/B pilot?",
-    "expectedPaths": [".ai/ai-sdlc/adr/adr-011-pilot-graphify-code-navigation.md"],
+    "expectedPaths": [".ai/ai-sdlc/adr/adr-012-pilot-graphify-code-navigation.md"],
     "expectedAuthorityLevel": "proposed-adr"
+  },
+  {
+    "id": "manual-ai-review-adr-authority",
+    "query": "Which accepted ADR keeps AI code review manual and avoids calling a paid AI API from CI?",
+    "expectedPaths": [".ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md"],
+    "expectedAuthorityLevel": "accepted-adr"
   }
 ]

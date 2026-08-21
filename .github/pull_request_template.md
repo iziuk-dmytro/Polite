@@ -6,6 +6,10 @@
 
 -
 
+## Preview
+
+- [ ] Vercel preview URL is posted by GitHub Actions and reviewed before merge.
+
 ## Manual Code Review
 
 - [ ] Ran the repo `code-review` skill against this PR or completed an equivalent manual review using `.codex/skills/code-review`.

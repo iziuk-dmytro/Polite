@@ -1,4 +1,4 @@
-# ADR-011: Pilot Graphify For Code Navigation
+# ADR-012: Pilot Graphify For Code Navigation
 
 Status: Proposed
 

@@ -641,6 +641,38 @@ Notes:
   manual `code-review` skill.
 - CI intentionally does not call an AI API; review remains a free manual PR gate.
 
+## 2026-06-08
+
+Changed files:
+
+- .github/workflows/vercel-preview.yml
+- .github/workflows/vercel-production.yml
+- .github/pull_request_template.md
+- .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
+- .ai/ai-sdlc/devops-release.md
+- .ai/ai-sdlc/adr/README.md
+- .ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md
+- .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+- .ai/project-map/INDEX.md
+- .ai/project-map/modules.yaml
+- .ai/project-map/decisions.md
+- .ai/project-map/update-log.md
+
+Updated map files:
+
+- INDEX.md -> CI/CD stack, lookup table, main flow, and known decision now describe PR preview deploys.
+- modules.yaml -> delivery-tooling now exposes PR preview deploy with PR comments and no production workflow key file.
+- decisions.md -> GitHub Actions/Vercel decision now records PR preview deployment and no automatic production deploy on merge.
+- update-log.md -> this entry
+
+Notes:
+
+- Incremental update after replacing main-branch production deployment with pull request Vercel previews.
+- ADR-011 supersedes the ADR-010 release-preview and production-on-main triggers while keeping release versioning and
+  manual AI review unchanged.
+- Follow-up in the same branch added explicit Vercel scope handling for GitHub Actions preview deploys with the
+  `iziuks-projects` account slug.
+
 ## 2026-08-19
 
 Changed files:
@@ -648,6 +680,8 @@ Changed files:
 - AGENTS.md
 - `.ai/ai-sdlc/{README,ai-development-policy,cicd-pipeline-github-actions-vercel,completeness-audit,coverage-matrix,devops-release,discovery-validation,governance,product-business,quality-gates,rag-strategy,responsibility-matrix,roles,workflow}.md`
 - `.ai/ai-sdlc/{adr,ai-features,evaluations,security,templates}/` affected records and templates
+- `.github/workflows/vercel-preview.yml`
+- `.github/workflows/vercel-production.yml`
 - `.ai/product-discovery/*.md`
 - `.ai/project-knowledge/{README.md,eval-cases.json}`
 - `.ai/tools/project-knowledge/{shared,search,evaluate}.mjs`
@@ -663,8 +697,8 @@ Updated map files:
   modules
 - routes.md -> isolated `/clear` validation route
 - data-flow.md -> Polite Clear concept, evidence-gated delivery, retrieval freshness, and corrected shared/mobile facts
-- decisions.md -> validation status, operational-evidence verdict, external-action authority, ADR-011 proposal, retrieval
-  v2, and policy-blocked but technically unenforced production CD
+- decisions.md -> validation status, operational-evidence verdict, external-action authority, proposed Graphify pilot,
+  retrieval v2, and PR-preview delivery policy
 - update-log.md -> this entry
 
 Notes:
@@ -672,10 +706,7 @@ Notes:
 - Partial incremental update based on the current branch diff and affected source only; no full-project rescan.
 - Polite Clear remains E1 and `/clear` is a fictional learning prototype, not product, payment, safety, or retention
   validation.
-- ADR-004 remains active. ADR-011 is Proposed and only defines a bounded Graphify A/B pilot.
-- On 2026-08-19, `main` and the GitHub Production environment were observed without protection; the latest observed
-  production workflow run failed during Vercel project-settings retrieval, so production CD is policy-blocked and
-  unverified but not technically prevented.
+- ADR-004 remains active. The Graphify proposal defines only a bounded A/B pilot.
 - Corrected prior drift: web/mobile filtering uses `packages/shared/src/lib/filter-phrases.ts`, and mobile UI copy has
   both `en.json` and `uk.json`.
 - Refreshed shared web UI route usage because `/clear` consumes the shared `Select` component.
@@ -685,3 +716,44 @@ Notes:
 - Added `/clear` to delivery-tooling route coverage because the root CI/build and Vercel workflow include that route.
 - Updated lint-staged to skip warning noise for intentionally ESLint-ignored JavaScript files, allowing retrieval-tool
   changes to pass the commit hook without bypassing verification.
+- Vercel keeps `apps/web` as the project Root Directory, so Actions runs Vercel CLI from the repository root to avoid
+  resolving `apps/web/apps/web`.
+- Preview deployment evidence is published only after `vercel curl` bypasses Vercel Authentication and the deployed
+  application returns a successful HTTP response.
+
+## 2026-08-21
+
+Changed files:
+
+- `.github/workflows/vercel-preview.yml`
+- `.github/workflows/vercel-production.yml`
+- `.github/pull_request_template.md`
+- `.codex/skills/code-review/references/polite-review-rules.md`
+- `.ai/ai-sdlc/{adr.md,completeness-audit.md,coverage-matrix.md,cicd-pipeline-github-actions-vercel.md,devops-release.md}`
+- `.ai/ai-sdlc/adr/{README.md,adr-010-github-actions-vercel-release-review.md,adr-011-pr-preview-vercel-deploys.md,adr-012-pilot-graphify-code-navigation.md}`
+- `.ai/ai-sdlc/evaluations/local-project-knowledge-retrieval.md`
+- `.ai/project-knowledge/{eval-cases.json,index.json}`
+- `.ai/project-map/{INDEX.md,modules.yaml,data-flow.md,decisions.md,update-log.md}`
+
+Updated map files:
+
+- INDEX.md -> current protected PR-preview delivery and ADR numbering
+- modules.yaml -> required preview check, deleted production workflow, accepted ADR-011, and proposed ADR-012
+- data-flow.md -> enforced merge checks and separate human-approved production action
+- decisions.md -> verified branch/environment controls and current release boundary
+- update-log.md -> this entry
+
+Notes:
+
+- Merged the accepted PR-preview deployment decision from `main` without rewriting the startup branch history.
+- Renumbered the non-governing Graphify proposal to ADR-012; ADR-004 remains active.
+- Kept ADR-010 accepted for release versioning and manual AI review while ADR-011 amends only deployment triggers.
+- Protected `main` now requires up-to-date `Verify` and `Deploy Preview` checks plus resolved conversations.
+- Both required check contexts are bound to the GitHub Actions app rather than matching by name alone.
+- The `Production` environment requires review and protected branches; no repository workflow deploys production
+  automatically.
+- Updated the Vercel scope fallback for the transferred `iziuk-dmytros-projects` account and removed an unused workflow
+  permission.
+- Made the required preview job fail forked PRs before checkout or Vercel secret references, so a skipped job cannot
+  satisfy the merge gate.
+- Aligned the repo-local manual review checklist with ADR-011.

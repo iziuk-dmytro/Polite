@@ -1,6 +1,6 @@
 # AI Fullstack Team Completeness Audit
 
-Last verified: 2026-08-19
+Last verified: 2026-08-21
 
 This audit distinguishes documented capability from operational evidence. A template shows what should happen; it does
 not prove that the activity happened, that a gate is enforced, or that an outcome is safe.
@@ -13,9 +13,10 @@ Polite has a useful engineering SDLC, clear role playbooks, architecture decisio
 templates. It is suitable for local MVP work when the relevant gates are actually used. It is not yet an evidenced
 production operating model and it does not yet have validated product-market fit.
 
-The highest-priority gap is release safety: the production workflow deploys on every push to `main`, while the observed
-GitHub `main` branch and Production environment had no protection rules. The most recent observed production workflow
-run also failed while retrieving Vercel project settings. A written human-approval policy is therefore not enforced.
+The highest-priority gap is product evidence: Polite Clear remains E1 and has no direct-user or willingness-to-pay
+signal. Release safety improved materially on 2026-08-21: `main` now requires `Verify` and `Deploy Preview`, the preview
+path is evidenced, the `Production` environment is protected, and automatic production deployment was removed. A
+production release path and current-release evidence still do not exist.
 
 ## Maturity Scale
 
@@ -40,11 +41,11 @@ Do not convert Level 1 into Level 4 or 5 merely because a checklist is comprehen
 | Distribution                      | 1     | Candidate channels can be named, but no repeatable acquisition channel is evidenced.                     |
 | Business analysis                 | 1     | BRD, use-case, rules, glossary, and story templates exist; no product-specific pack is approved.         |
 | Architecture and ADRs             | 3     | Accepted ADRs and project maps exist; proposed decisions still require human approval.                   |
-| Engineering verification          | 2     | Automated commands and CI definitions exist and run locally, but unprotected `main` can bypass CI.       |
+| Engineering verification          | 4     | Protected `main` requires up-to-date `Verify` and `Deploy Preview` checks and resolved conversations.    |
 | Knowledge retrieval               | 2     | Freshness and ADR-status behavior is implemented and locally evaluated, but is not required by CI/hooks. |
 | Content and linguistic governance | 1     | Role and rules exist; phrase packs lack recorded provenance, qualified review, and re-review dates.      |
 | Security and privacy              | 1     | Templates and gates exist; no task-specific review exists for document scanning or sensitive user data.  |
-| Web release                       | 1     | Workflows/docs exist, but production approval is unprotected and the latest observed run failed.         |
+| Web release                       | 3     | PR preview and smoke checks are evidenced; production has no automated or recently verified path.        |
 | Mobile release                    | 0     | Store submission, signing, privacy labels, OTA, monitoring, and rollback policy are not documented.      |
 | Monitoring and incident evidence  | 1     | Templates exist; no production observability or incident exercise is evidenced.                          |
 
@@ -60,15 +61,14 @@ Do not convert Level 1 into Level 4 or 5 merely because a checklist is comprehen
 
 ## Blocking Operational Gaps
 
-### Production protection
+### Production release path
 
-- `.github/workflows/vercel-production.yml` triggers automatically on pushes to `main`.
-- Read-only GitHub inspection on 2026-08-19 showed no branch protection for `main` and no protection rules for the
-  Production environment.
-- The latest observed `Vercel Production` run, `27108973173`, failed at `vercel pull` because project settings could not
-  be retrieved.
-- Required action: protect `main`, require checks/review, add Production reviewers or change production to an explicitly
-  approved manual dispatch, and verify a successful dry run. This needs human infrastructure approval.
+- ADR-011 intentionally removed automatic production deployment on merge to `main`.
+- `main` and the `Production` environment now enforce the documented merge and approval controls.
+- The public Vercel URL responds successfully, but it is not evidence that current `main` was released through an
+  auditable production workflow.
+- Required action: define a manual or automated production release path in a new accepted ADR, retain explicit human
+  approval, and verify deployment plus rollback evidence before raising web release maturity.
 
 ### Product evidence
 
@@ -107,8 +107,8 @@ A gate is complete only when its task-specific evidence exists. In particular:
 ## Completeness Decision
 
 The team is ready to produce local prototypes and governed engineering changes. The next startup build must remain a
-validation prototype until direct user evidence and a real commitment test pass. Production deploy and mobile release
-remain policy-blocked pending the operational safeguards above; production is not technically prevented today.
+validation prototype until direct user evidence and a real commitment test pass. Production deployment remains a
+separate human-approved action without an automated repository path; mobile release operations remain undefined.
 
 ## Next Review Triggers
 

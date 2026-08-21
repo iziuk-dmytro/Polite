@@ -36,11 +36,11 @@ Use `templates/environment-doc.md`.
 
 ## Current Production Status
 
-As observed on 2026-08-19, the documented production approval is not enforced: `main` is unprotected, the GitHub
-Production environment has no protection rules, and the production workflow deploys on every push to `main`. The latest
-observed production run failed during Vercel project-settings retrieval. Treat production CD as policy-blocked and
-unverified, but note that GitHub does not technically enforce that block. Changing branch/environment protection or the
-workflow requires explicit human approval.
+As verified on 2026-08-21, `main` requires up-to-date `Verify` and `Deploy Preview` checks, resolved conversations, and
+administrator enforcement; force pushes and deletion are disabled. The GitHub `Production` environment requires review
+and protected branches. ADR-011 removed the automatic production-on-`main` workflow, and PR #10 proved the preview
+deploy plus smoke-check path. Production is still a separate human-approved action with no automated repository path or
+current-release evidence, so do not describe a merge as a production release.
 
 ## Local Verification
 
@@ -83,11 +83,15 @@ Document CI/CD when adding or changing:
 Use `templates/cicd-pipeline.md`.
 
 Current Polite CI/CD is documented in `cicd-pipeline-github-actions-vercel.md` and governed by
-`adr/adr-010-github-actions-vercel-release-review.md`.
+`adr/adr-011-pr-preview-vercel-deploys.md`.
 
 - GitHub Actions runs root verification on PRs and pushes.
-- Vercel preview deploys run from `release/a.b.c.d` branches.
-- Vercel production deploys run from `main`.
+- Vercel preview deploys run for same-repository pull requests targeting `main`; the workflow comments the preview URL on
+  the PR for review before merge.
+- Preview Vercel CLI commands run from the repository root so the configured `apps/web` project root is applied once,
+  and the workflow requires an HTTP smoke check before publishing the URL.
+- Merging to `main` does not trigger a production deployment. Production remains a separate human-approved release action
+  until an ADR defines a safe automated production path.
 - Vercel deployment secrets live only in GitHub Secrets.
 - Manual AI code review uses `.codex/skills/code-review`; CI does not call an AI API.
 
@@ -113,8 +117,9 @@ Before release:
 
 - Confirm release scope.
 - Confirm branch and commit.
-- Confirm release branch format is `release/a.b.c.d` when creating a preview release branch.
+- Confirm release branch format is `release/a.b.c.d` when creating a release version branch.
 - Run required automated checks.
+- Review the PR Vercel preview URL before merge.
 - Run manual smoke checks.
 - Review security/privacy impact.
 - Confirm migrations and data impact.

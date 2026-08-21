@@ -1,6 +1,6 @@
 # ADR-010: Use GitHub Actions For Vercel Deploys And Manual AI Code Review
 
-Status: Accepted
+Status: Accepted (deployment triggers amended by ADR-011)
 
 Date: 2026-06-08
 
@@ -29,8 +29,8 @@ the project prefers a free manual review skill for now.
 Polite uses GitHub Actions as the CI/CD orchestrator.
 
 - CI runs root Yarn verification on PRs and pushes.
-- Vercel preview deploys run from `release/a.b.c.d` branches.
-- Vercel production deploys run from `main`.
+- ADR-011 governs deployment triggers: same-repository pull requests targeting `main` receive Vercel previews, and
+  merging to `main` does not automatically deploy production.
 - Vercel Git auto-deploys are disabled by tracked web app configuration.
 - Release automation creates `release/a.b.c.d` branches and updates only `version.json`.
 - Code review uses the repo-tracked `.codex/skills/code-review` skill manually; no CI job calls an AI API.
@@ -80,8 +80,8 @@ Cons:
 Positive:
 
 - CI/CD has clear triggers and owners.
-- Release branches map directly to preview deploys.
-- Production deploys happen only from `main`.
+- Pull requests receive a reviewable preview before merge.
+- Production remains a separate human-approved action.
 - Manual AI review remains free and repo-documented.
 - Release versioning does not churn workspace package versions.
 
@@ -111,8 +111,12 @@ yarn format:check
 yarn test:e2e:web
 ```
 
-Preview deploys use Vercel CLI from `release/a.b.c.d`. Production deploys use Vercel CLI from `main`. Vercel production
-environments should require human approval in GitHub environment settings.
+Preview deploys use Vercel CLI for same-repository pull requests targeting `main`, as governed by ADR-011. Production
+does not have an automatic repository workflow and remains a separate human-approved action. The `Production`
+environment requires review and protected branches.
+
+ADR-011 amends only deployment triggers. Release versioning through `version.json`, release-branch creation, Vercel Git
+auto-deploy disablement, and manual AI code review remain accepted decisions from this ADR.
 
 ## Rollback Or Reversal
 
@@ -121,6 +125,6 @@ release script/hook changes. Replacing manual AI review with automated AI review
 
 ## Follow-Ups
 
-- Configure GitHub Secrets for Vercel.
-- Configure GitHub environment protection for production.
+- Keep Vercel credentials scoped, rotated, and stored only in GitHub environments/repository secrets.
+- Define any production repository workflow in a later accepted ADR and retain explicit human approval.
 - Add hosted native E2E only after EAS credentials and approval are available.

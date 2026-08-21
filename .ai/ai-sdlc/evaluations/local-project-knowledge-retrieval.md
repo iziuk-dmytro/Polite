@@ -37,9 +37,10 @@ Current coverage:
 - Static phrase-pack data-source retrieval.
 - Local project-knowledge retrieval implementation retrieval.
 - Mobile phrase-browser retrieval.
-- GitHub production-workflow retrieval.
+- GitHub PR-preview deployment retrieval.
 - Polite Clear evidence/experiment retrieval.
 - Proposed Graphify pilot status retrieval.
+- Accepted manual AI-review ADR authority.
 
 ## Test Cases
 
@@ -52,8 +53,8 @@ yarn knowledge:evaluate
 ```
 
 Also verify that a missing or stale persisted index causes `knowledge:evaluate` to fail with a rebuild instruction, while
-`knowledge:search` warns and rebuilds only in memory. Confirm ADR-001 is historical, ADR-002 is accepted, and ADR-011 is
-proposed in indexed metadata.
+`knowledge:search` warns and rebuilds only in memory. Confirm ADR-001 is historical, ADR-010 and ADR-011 are accepted,
+and ADR-012 is proposed in indexed metadata.
 
 Run malformed-index regression coverage:
 

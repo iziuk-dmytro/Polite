@@ -1,6 +1,6 @@
 # Architectural Decisions
 
-Last verified: 2026-08-19
+Last verified: 2026-08-21
 
 ## Static Phrase Packs For MVP
 
@@ -68,15 +68,15 @@ Vitest and Jest enforce 100% covered-source thresholds; E2E remains pass/fail jo
 ## GitHub Actions, Vercel, And Release Branches
 
 Polite uses GitHub Actions as the CI/CD orchestrator. Root CI runs Yarn install, lint, typecheck, coverage, build, format
-check, and web E2E. Vercel preview deploys run from `release/a.b.c.d` branches, production deploys run from `main`, and
-the web Vercel project disables automatic Git deploys so Actions owns deployment. Release automation stores the release
-version only in `version.json` and creates `release/a.b.c.d` branches.
+check, and web E2E. Vercel preview deploys run from the repository root for same-repository PRs targeting `main`, smoke
+check the deployed URL, post the verified URL in a PR comment, and keep automatic Vercel Git deploys disabled so Actions
+owns preview deployment. Merging to `main` does not automatically deploy production. Release automation stores the
+release version only in `version.json` and creates `release/a.b.c.d` branches.
 
-This describes the intended architecture, not a verified production gate. Read-only inspection on 2026-08-19 found
-`main` and the GitHub Production environment unprotected, while the production workflow triggered on every push to
-`main`. The latest observed production run (`27108973173`) failed during Vercel project-settings retrieval. Production
-CD is policy-blocked and unverified until a human-approved infrastructure change enforces review/checks and a deployment
-is successfully verified; current GitHub settings do not technically prevent an unsafe push-triggered attempt.
+Verification on 2026-08-21 confirmed protected `main`, required `Verify` and `Deploy Preview` checks, resolved
+conversations, administrator enforcement, and a protected `Production` environment with a required reviewer. PR #10
+proved the preview deploy and smoke check. The automatic production workflow is deleted; production remains a separate
+human-approved action without an automated repository path or current-release evidence.
 
 ## Manual AI Code Review
 
@@ -125,8 +125,8 @@ pass/ambiguous/fail experiment thresholds constrain substantial implementation. 
 Polite verifies managed fullstack team completeness through `.ai/ai-sdlc/completeness-audit.md`. A team is considered
 complete only when every important lifecycle responsibility has an owner, input, output, quality gate, and operational
 evidence. The current verdict is a documented baseline with critical operational gaps, including unvalidated paid-product
-demand, unprotected/unverified production delivery, missing mobile release operations, and incomplete content and
-linguistic governance.
+demand, an undefined production release path, missing mobile release operations, and incomplete content and linguistic
+governance.
 
 ## AI Pull Request Lifecycle
 
@@ -141,7 +141,7 @@ Architecture decisions are governed by `.ai/ai-sdlc/adr.md` and stored in `.ai/a
 authoritative decision memory for architecture, platform, AI, security, production, and governance choices; the project
 map summarizes only navigation-relevant decisions.
 
-ADR-004 remains the active decision for Project Cartographer. ADR-011 is Proposed and non-governing: it specifies a
+ADR-004 remains the active decision for Project Cartographer. ADR-012 is Proposed and non-governing: it specifies a
 12-task A/B pilot for local, code-only Graphify structural navigation with token, recall, freshness, safety, and parser
 acceptance criteria. It neither adopts Graphify nor replaces the curated map. A separate accepted superseding ADR would
 be required after a passing pilot.

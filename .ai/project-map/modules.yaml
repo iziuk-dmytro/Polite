@@ -431,7 +431,6 @@ delivery-tooling:
   key_files:
     - .github/workflows/ci.yml
     - .github/workflows/vercel-preview.yml
-    - .github/workflows/vercel-production.yml
     - .github/pull_request_template.md
     - .husky/prepare-commit-msg
     - .husky/commit-msg
@@ -445,8 +444,7 @@ delivery-tooling:
     - version.json
   public_api:
     - GitHub Actions CI
-    - Vercel preview deploy from release/a.b.c.d
-    - Vercel production workflow from main (policy-blocked and unverified, but not technically prevented, as observed 2026-08-19)
+    - Vercel PR preview deploy with HTTP smoke check and PR comment
     - Manual code-review skill
     - yarn release <a.b.c.d>
     - yarn setup-merge-driver
@@ -454,10 +452,12 @@ delivery-tooling:
     - /
     - /clear
   notes:
-    - The main branch and GitHub Production environment were observed without protection rules on 2026-08-19.
-    - The latest observed production workflow run failed during Vercel project-settings retrieval.
-    - Production protection or workflow changes require explicit human infrastructure approval.
-  last_verified: 2026-08-19
+    - Protected main requires GitHub Actions Verify and Deploy Preview checks plus resolved conversations.
+    - Preview deployment and its Vercel-authenticated HTTP smoke check passed on PR 10.
+    - Forked PRs fail the required source guard before checkout or Vercel secret references.
+    - Automatic production deployment is removed; production remains a separate human-approved action.
+    - The manual review checklist follows accepted ADR-011 preview and production boundaries.
+  last_verified: 2026-08-21
   confidence: high
   needs_review: false
 
@@ -524,7 +524,8 @@ ai-sdlc-operating-model:
     - .ai/ai-sdlc/adr/README.md
     - .ai/ai-sdlc/adr/adr-009-yarn-4-test-automation-stack.md
     - .ai/ai-sdlc/adr/adr-010-github-actions-vercel-release-review.md
-    - .ai/ai-sdlc/adr/adr-011-pilot-graphify-code-navigation.md
+    - .ai/ai-sdlc/adr/adr-011-pr-preview-vercel-deploys.md
+    - .ai/ai-sdlc/adr/adr-012-pilot-graphify-code-navigation.md
     - .ai/ai-sdlc/cicd-pipeline-github-actions-vercel.md
     - .ai/ai-sdlc/rag-strategy.md
     - .ai/ai-sdlc/ai-features/local-project-knowledge-retrieval.md
@@ -575,8 +576,8 @@ ai-sdlc-operating-model:
   related_routes: []
   notes:
     - The current completeness verdict is a documented baseline with critical operational gaps.
-    - ADR-004 remains active; proposed ADR-011 defines only a bounded Graphify A/B pilot.
-  last_verified: 2026-08-19
+    - ADR-004 remains active; proposed ADR-012 defines only a bounded Graphify A/B pilot.
+  last_verified: 2026-08-21
   confidence: high
   needs_review: false
 
@@ -608,7 +609,7 @@ project-knowledge-retrieval:
     - Version 2 indexes the expanded allowlist including mobile, GitHub workflow, and product-discovery sources.
     - Shape/freshness checks validate index fields and weights, version, exact allowlisted files, timestamps, and source
       modification times.
-  last_verified: 2026-08-19
+  last_verified: 2026-08-21
   confidence: high
   needs_review: false
 
