@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: vercel-preview-pr-${{ github.event.pull_request.number }}
@@ -23,6 +22,8 @@ jobs:
     name: Deploy Preview
     runs-on: ubuntu-latest
     environment: preview
+    outputs:
+      preview_url: ${{ steps.deploy.outputs.url }}
     env:
       VERCEL_SCOPE: ${{ vars.VERCEL_SCOPE || 'iziuk-dmytros-projects' }}
     steps:
@@ -110,11 +111,18 @@ jobs:
             --retry-delay 5 \
             > /dev/null
 
+  publish-preview-comment:
+    name: Publish Preview Comment
+    needs: deploy-preview
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
       - name: Comment PR with preview URL
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          PREVIEW_URL: ${{ needs.deploy-preview.outputs.preview_url }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail

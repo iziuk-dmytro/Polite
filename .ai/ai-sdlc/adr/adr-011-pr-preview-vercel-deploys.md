@@ -83,7 +83,8 @@ Negative or trade-offs:
 The required preview job fails forked pull requests at its first source-policy step, before checkout or any step that
 references Vercel secrets. Same-repository pull requests may continue to deployment. Vercel secrets remain in GitHub
 Secrets as `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`; no secret values or `.vercel` local metadata are
-committed.
+committed. The deploy job has only `contents: read`; a separate no-checkout job receives `pull-requests: write` only
+after deploy and smoke success, and it receives no Vercel secrets.
 
 ## Operational Impact
 
@@ -96,9 +97,10 @@ vercel deploy --prebuilt --scope="$VERCEL_SCOPE"
 vercel curl / --deployment "$PREVIEW_URL" --scope="$VERCEL_SCOPE"
 ```
 
-The workflow runs these commands from the repository root and writes or updates one PR comment marked with
-`<!-- polite-vercel-preview -->` only after the HTTP smoke check succeeds. `vercel curl` obtains the deployment
-protection bypass required to test the application instead of following the Vercel login redirect.
+The deploy job runs these commands from the repository root and exposes the verified URL as a job output. A separate
+required job writes or updates one PR comment marked with `<!-- polite-vercel-preview -->` only after the HTTP smoke
+check succeeds. `vercel curl` obtains the deployment protection bypass required to test the application instead of
+following the Vercel login redirect.
 
 ## Rollback Or Reversal
 

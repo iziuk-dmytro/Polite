@@ -452,9 +452,10 @@ delivery-tooling:
     - /
     - /clear
   notes:
-    - Protected main requires GitHub Actions Verify and Deploy Preview checks plus resolved conversations.
+    - Protected main requires GitHub Actions Verify, Deploy Preview, and Publish Preview Comment checks.
     - Preview deployment and its Vercel-authenticated HTTP smoke check passed on PR 10.
     - Forked PRs fail the required source guard before checkout or Vercel secret references.
+    - Preview comments publish from a separate no-checkout job that receives no Vercel secrets.
     - Automatic production deployment is removed; production remains a separate human-approved action.
     - The manual review checklist follows accepted ADR-011 preview and production boundaries.
   last_verified: 2026-08-21

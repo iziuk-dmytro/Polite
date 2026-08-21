@@ -12,7 +12,8 @@ Last verified: 2026-08-21
   thresholds.
 - E2E uses Playwright for the web app and Maestro/EAS Workflows for native iOS/Android mobile journeys.
 - CI/CD uses GitHub Actions for root verification plus Vercel CLI preview deploys from same-repository PRs targeting
-  `main`; protected `main` requires `Verify` and `Deploy Preview`, and merging does not automatically deploy production.
+  `main`; protected `main` requires verification, preview, and preview-comment checks, and merging does not deploy
+  production automatically.
 - Web app: Next.js 16, React 19, TypeScript strict mode, Tailwind CSS 4, next-intl.
 - Mobile app: Expo SDK 56, React 19, React Native 0.85, TypeScript strict mode.
 - Shared packages: phrase data JSON under `packages/data`, platform helpers and domain types under `packages/shared`.
@@ -112,7 +113,7 @@ import through slice/segment public APIs.
     modification times. Search can rebuild stale context in memory; evaluation requires a fresh persisted index.
 13. GitHub Actions runs root verification on PRs and pushes, deploys and smoke-checks Vercel previews for
     same-repository PRs targeting `main`, and comments the verified URL on the PR. Protected `main` requires both
-    `Verify` and `Deploy Preview`; production is not deployed automatically.
+    deployment checks plus `Verify`; production is not deployed automatically.
 
 ## Known Decisions
 
@@ -140,8 +141,8 @@ import through slice/segment public APIs.
   mobile journeys where simulator/emulator or EAS infrastructure is available.
 - GitHub Actions is the CI/CD orchestrator: CI verifies root Yarn checks, Vercel preview deploys and HTTP smoke checks
   run for same-repository PRs targeting `main`, verified preview URLs are posted to PR comments, and Vercel Git
-  auto-deploys are disabled for the web project. `main` requires both checks; production is a separate human-approved
-  action without an automated repository workflow.
+  auto-deploys are disabled for the web project. `main` requires verification, preview, and preview-comment checks;
+  production is a separate human-approved action without an automated repository workflow.
 - Release automation uses `version.json` as the only release version source and creates `release/a.b.c.d` branches.
 - Manual AI code review uses the repo-tracked `.codex/skills/code-review` skill and PR checklist; CI intentionally does
   not call an AI API.

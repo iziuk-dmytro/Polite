@@ -73,10 +73,11 @@ check the deployed URL, post the verified URL in a PR comment, and keep automati
 owns preview deployment. Merging to `main` does not automatically deploy production. Release automation stores the
 release version only in `version.json` and creates `release/a.b.c.d` branches.
 
-Verification on 2026-08-21 confirmed protected `main`, required `Verify` and `Deploy Preview` checks, resolved
-conversations, administrator enforcement, and a protected `Production` environment with a required reviewer. PR #10
-proved the preview deploy and smoke check. The automatic production workflow is deleted; production remains a separate
-human-approved action without an automated repository path or current-release evidence.
+Verification on 2026-08-21 confirmed protected `main`, required `Verify`, `Deploy Preview`, and
+`Publish Preview Comment` checks, resolved conversations, administrator enforcement, and a protected `Production`
+environment with a required reviewer. PR #10 proved the preview deploy and smoke check. The automatic production
+workflow is deleted; production remains a separate human-approved action without an automated repository path or
+current-release evidence.
 
 ## Manual AI Code Review
 

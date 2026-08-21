@@ -748,7 +748,8 @@ Notes:
 - Merged the accepted PR-preview deployment decision from `main` without rewriting the startup branch history.
 - Renumbered the non-governing Graphify proposal to ADR-012; ADR-004 remains active.
 - Kept ADR-010 accepted for release versioning and manual AI review while ADR-011 amends only deployment triggers.
-- Protected `main` now requires up-to-date `Verify` and `Deploy Preview` checks plus resolved conversations.
+- Protected `main` now requires up-to-date `Verify`, `Deploy Preview`, and `Publish Preview Comment` checks plus
+  resolved conversations.
 - Both required check contexts are bound to the GitHub Actions app rather than matching by name alone.
 - The `Production` environment requires review and protected branches; no repository workflow deploys production
   automatically.
@@ -757,4 +758,5 @@ Notes:
 - Made the required preview job fail forked PRs before checkout or Vercel secret references, so a skipped job cannot
   satisfy the merge gate.
 - Aligned the repo-local manual review checklist with ADR-011.
-- Posted preview comments through the REST issue-comment endpoint so the workflow needs only `issues: write`.
+- Isolated PR-comment publication in a no-checkout job with only `pull-requests: write`; the deploy job keeps
+  `contents: read` and Vercel secrets remain step-scoped.

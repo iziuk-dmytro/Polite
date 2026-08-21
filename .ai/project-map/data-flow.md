@@ -120,9 +120,10 @@ flowchart TD
   publish, or deploy.
 - High-risk work keeps the relevant role reviews, pull request creation, pull request review, merge readiness, artifacts,
   gates, QA strategy, security review, release readiness, rollback plan, and human approvals explicit.
-- As verified on 2026-08-21, `main` requires up-to-date `Verify` and `Deploy Preview` checks, resolved conversations,
-  and administrator enforcement. The `Production` environment requires review and protected branches. No workflow
-  deploys production automatically; production remains a separate human-approved action.
+- As verified on 2026-08-21, `main` requires up-to-date `Verify`, `Deploy Preview`, and `Publish Preview Comment`
+  checks, resolved conversations, and administrator enforcement. The `Production` environment requires review and
+  protected branches. No workflow deploys production automatically; production remains a separate human-approved
+  action.
 
 ## Local Project Knowledge Retrieval
 

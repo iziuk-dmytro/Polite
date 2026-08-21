@@ -14,9 +14,9 @@ templates. It is suitable for local MVP work when the relevant gates are actuall
 production operating model and it does not yet have validated product-market fit.
 
 The highest-priority gap is product evidence: Polite Clear remains E1 and has no direct-user or willingness-to-pay
-signal. Release safety improved materially on 2026-08-21: `main` now requires `Verify` and `Deploy Preview`, the preview
-path is evidenced, the `Production` environment is protected, and automatic production deployment was removed. A
-production release path and current-release evidence still do not exist.
+signal. Release safety improved materially on 2026-08-21: `main` now requires `Verify`, `Deploy Preview`, and
+`Publish Preview Comment`; the preview path is evidenced, the `Production` environment is protected, and automatic
+production deployment was removed. A production release path and current-release evidence still do not exist.
 
 ## Maturity Scale
 
@@ -41,7 +41,7 @@ Do not convert Level 1 into Level 4 or 5 merely because a checklist is comprehen
 | Distribution                      | 1     | Candidate channels can be named, but no repeatable acquisition channel is evidenced.                     |
 | Business analysis                 | 1     | BRD, use-case, rules, glossary, and story templates exist; no product-specific pack is approved.         |
 | Architecture and ADRs             | 3     | Accepted ADRs and project maps exist; proposed decisions still require human approval.                   |
-| Engineering verification          | 4     | Protected `main` requires up-to-date `Verify` and `Deploy Preview` checks and resolved conversations.    |
+| Engineering verification          | 4     | Protected `main` requires current verification, preview, and preview-comment checks.                     |
 | Knowledge retrieval               | 2     | Freshness and ADR-status behavior is implemented and locally evaluated, but is not required by CI/hooks. |
 | Content and linguistic governance | 1     | Role and rules exist; phrase packs lack recorded provenance, qualified review, and re-review dates.      |
 | Security and privacy              | 1     | Templates and gates exist; no task-specific review exists for document scanning or sensitive user data.  |
